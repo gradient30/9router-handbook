@@ -46,7 +46,7 @@ echo $OPENAI_API_KEY
 | `cx/gpt-5.5` | GPT-5.5 |
 | `cx/gpt-5.4` | GPT-5.4 |
 | `cx/gpt-5.3-codex` | GPT-5.3 Codex |
-| `cx/gpt-5.2-codex` | GPT-5.2 Codex |
+| `cx/gpt-5.3-codex` | GPT-5.2 Codex |
 | `cx/gpt-5.1-codex-max` | GPT-5.1 Codex Max - 扩展上下文 |
 
 Codex 订阅还可用于语音转写：`cx/transcribe` 复用已有的 Codex OAuth 连接（v0.5.109）。实际可用模型以 `GET /v1/models` 为准。
@@ -57,7 +57,7 @@ Codex 订阅还可用于语音转写：`cx/transcribe` 复用已有的 Codex OAu
 
 ```bash
 # 使用 GPT-5.2 Codex
-codex --model cx/gpt-5.2-codex "Write a function to sort an array"
+codex --model cx/gpt-5.3-codex "Write a function to sort an array"
 
 # 使用 GPT-5.1 Codex Max
 codex --model cx/gpt-5.1-codex-max "Explain this complex algorithm"
@@ -66,7 +66,7 @@ codex --model cx/gpt-5.1-codex-max "Explain this complex algorithm"
 ### 代码生成
 
 ```bash
-codex --model cx/gpt-5.2-codex "Create a REST API endpoint for user authentication"
+codex --model cx/gpt-5.3-codex "Create a REST API endpoint for user authentication"
 ```
 
 ### 代码解释
@@ -83,7 +83,7 @@ codex --model cx/gpt-5.1-codex-max "Explain what this code does: $(cat myfile.js
 {
   "baseUrl": "http://localhost:20128/v1",
   "apiKey": "your-9router-api-key",
-  "defaultModel": "cx/gpt-5.2-codex"
+  "defaultModel": "cx/gpt-5.3-codex"
 }
 ```
 
@@ -101,7 +101,7 @@ codex --model cx/gpt-5.1-codex-max "Explain what this code does: $(cat myfile.js
 
 遇到连接错误时:
 
-1. 确认 9Router 正在运行:`curl http://localhost:20128/health`
+1. 确认 9Router 正在运行:`curl http://localhost:20128/api/health`
 2. 检查环境变量设置是否正确
 3. 确保防火墙没有阻止 20128 端口
 
@@ -137,5 +137,5 @@ export OPENAI_TIMEOUT=60  # 秒
 
 ```bash
 export CODEX_DEBUG=true
-codex --model cx/gpt-5.2-codex "Your prompt"
+codex --model cx/gpt-5.3-codex "Your prompt"
 ```

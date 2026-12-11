@@ -8,7 +8,7 @@
 
 订阅型提供商是你的 **首选** - 既然已经付费了,就要用足:
 
-- ✅ **Claude Code**(Pro/Max)- Claude 4.5 Opus/Sonnet/Haiku
+- ✅ **Claude Code**(Pro/Max)- Claude Opus/Sonnet/Haiku 系列
 - ✅ **OpenAI Codex**(Plus/Pro)- GPT 5.5、GPT 5.4、GPT 5.3 Codex 等
 - ⚠️ **Gemini CLI** - 免费层已停用（2026）；若仍可连接请以实际配额为准
 - ✅ **GitHub Copilot** - GPT-5.4、Claude Opus 4.7、Claude Sonnet 4.6、Gemini 3.1 Pro
@@ -54,8 +54,8 @@
 **步骤 3:在 CLI 中使用**
 
 ```
-Model: cc/claude-opus-4-5-20251101
-       cc/claude-sonnet-4-5-20250929
+Model: cc/claude-opus-4-7
+       cc/claude-sonnet-4-6
        cc/claude-haiku-4-5-20251001
 ```
 
@@ -66,7 +66,7 @@ Model: cc/claude-opus-4-5-20251101
 | `cc/claude-opus-4-7` | Claude Opus 4.7 | 复杂任务、架构 |
 | `cc/claude-opus-4-6` | Claude Opus 4.6 | 复杂任务 |
 | `cc/claude-sonnet-4-6` | Claude Sonnet 4.6 | 平衡速度/质量 |
-| `cc/claude-sonnet-4-5-20250929` | Claude 4.5 Sonnet | 稳定选择 |
+| `cc/claude-sonnet-4-6` | Claude Sonnet 4.6 | 稳定选择 |
 | `cc/claude-haiku-4-5-20251001` | Claude 4.5 Haiku | 快速响应 |
 
 上游仪表盘的 Claude Code 工具默认把别名映射到 `cc/claude-opus-5`、`cc/claude-sonnet-5`、`cc/claude-fable-5` 与 `cc/claude-haiku-4-5-20251001`；实际可用模型以 `GET /v1/models` 为准。
@@ -108,7 +108,7 @@ Model: cc/claude-opus-4-5-20251101
 **步骤 3:在 CLI 中使用**
 
 ```
-Model: cx/gpt-5.2-codex
+Model: cx/gpt-5.3-codex
        cx/gpt-5.1-codex-max
        cx/gpt-5.2
        cx/gpt-5.1-codex
@@ -121,7 +121,7 @@ Model: cx/gpt-5.2-codex
 | `cx/gpt-5.5` | GPT 5.5 | 最新通用模型 |
 | `cx/gpt-5.4` | GPT 5.4 | 通用任务 |
 | `cx/gpt-5.3-codex` | GPT 5.3 Codex | 编码任务 |
-| `cx/gpt-5.2-codex` | GPT 5.2 Codex | 稳定编码 |
+| `cx/gpt-5.3-codex` | GPT 5.2 Codex | 稳定编码 |
 | `cx/gpt-5.1-codex-max` | GPT 5.1 Codex Max | 最大上下文 |
 
 ### 专业建议
@@ -243,7 +243,7 @@ Model: gh/gpt-5
 
 | 套餐 | 月费 | 配额 | 模型 |
 |------|--------------|-------|--------|
-| 免费 | $0 | 类似 Gemini CLI | Gemini 3 Pro、Claude Sonnet 4.5 |
+| 免费 | $0 | 每日 + 每月上限 | Gemini 3.x / 4、Claude Sonnet 5.5 等 |
 
 ### 设置
 
@@ -264,18 +264,18 @@ Model: gh/gpt-5
 **步骤 3:在 CLI 中使用**
 
 ```
-Model: ag/gemini-3-pro-high
-       ag/claude-sonnet-4-5
-       ag/claude-opus-4-5-thinking
+Model: ag/gemini-3.1-pro-high
+       ag/claude-sonnet-5-5
+       ag/claude-opus-5-5
 ```
 
 ### 可用模型
 
 | 模型 ID | 描述 | 最佳场景 |
 |----------|-------------|----------|
-| `ag/gemini-3-pro-high` | Gemini 3 Pro High | 高质量响应 |
-| `ag/claude-sonnet-4-5` | Claude Sonnet 4.5 | Anthropic 质量 |
-| `ag/claude-opus-4-5-thinking` | Claude Opus 4.5 Thinking | 复杂推理 |
+| `ag/gemini-3.1-pro-high` | Gemini 3.1 Pro High | 高质量响应 |
+| `ag/claude-sonnet-5-5` | Claude Sonnet 5.5 | Anthropic 质量 |
+| `ag/claude-opus-5-5` | Claude Opus 5.5 | 复杂推理 |
 
 上游 MITM 工具目录已加入 Gemini 4（Carbon / Argon / Neon / Hydrogen 各档）、Gemini 3.6–3.8 Flash，以及 Claude Sonnet 5.5 / Opus 5.5 各思考档位；以仪表盘为准。
 
@@ -283,7 +283,7 @@ Model: ag/gemini-3-pro-high
 
 - **免费层** - Google 账户零成本
 - **可访问 Claude** - 免费的 Claude Sonnet/Opus
-- **配额类似 Gemini CLI** - 每日/每月上限
+- **配额按日 / 月计算** - 每日 + 每月上限
 
 ---
 
@@ -321,7 +321,7 @@ v0.6.1 新增的 OAuth 提供商，通过 Gemini Interactions 使用 **Google AI
 Settings → Models → Advanced:
   OpenAI API Base URL: http://localhost:20128/v1
   OpenAI API Key: [从 9router 仪表盘获取]
-  Model: cc/claude-opus-4-5-20251101
+  Model: cc/claude-opus-4-7
 ```
 
 ### 创建组合(推荐)
@@ -332,8 +332,8 @@ Settings → Models → Advanced:
 名称: premium-coding
 模型:
   1. gc/gemini-3-flash-preview (免费, 优先使用)
-  2. cc/claude-opus-4-5-20251101 (订阅)
-  3. cx/gpt-5.2-codex (订阅备用)
+  2. cc/claude-opus-4-7 (订阅)
+  3. cx/gpt-5.3-codex (订阅备用)
 
 CLI 中使用: premium-coding
 ```
@@ -385,7 +385,7 @@ Claude Code Pro
 ```
 示例组合:
 1. gc/gemini-3-flash-preview(免费主力)
-2. cc/claude-opus-4-5(复杂任务)
+2. cc/claude-opus-4-7(复杂任务)
 3. glm/glm-4.7(低价备用)
 4. kr/claude-sonnet-4.5(免费回退)
 ```
@@ -394,7 +394,7 @@ Claude Code Pro
 
 ```
 早上: 全新 5 小时配额(Claude/Codex)
-下午: Gemini CLI(每日 1K)
+下午: Kiro / OpenCode Free(免费层)
 晚上: 订阅配额
 深夜: 低价/免费层
 ```

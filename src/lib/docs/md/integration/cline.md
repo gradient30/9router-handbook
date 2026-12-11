@@ -20,8 +20,7 @@
 ### 2. 选择 API Provider
 
 1. 在 Cline 设置中找到 **API Provider** 下拉菜单
-2. 从列表中选择 **Ollama**
-   - 注意:我们使用 Ollama provider 类型,因为它与 OpenAI 风格 API 兼容
+2. 从列表中选择 **OpenAI Compatible**（上游 README 的 Cline / Continue / RooCode 配置）
 
 ### 3. 配置 Base URL
 
@@ -34,7 +33,7 @@ http://localhost:20128/v1
 
 **云端 9Router:**
 ```
-https://9router.com
+https://9router.com/v1
 ```
 
 **步骤:**
@@ -44,8 +43,7 @@ https://9router.com
 ### 4. 添加 API Key
 
 1. 在 **API Key** 字段中输入你的 9Router API key
-2. 可在 9Router 仪表盘 **Settings → API Keys** 中找到 API key
-3. key 应以 `sk-9router-` 开头
+2. 可在 9Router 仪表盘的 API Keys / Endpoint 页面复制 API key
 
 ### 5. 选择模型
 
@@ -53,12 +51,12 @@ https://9router.com
    - 从可用模型中选择(若 Cline 自动检测)
    - 或手动输入 9Router 配置中的模型名
 
-2. 常见模型名:
-   - `gpt-4`
-   - `gpt-4o`
-   - `claude-opus-4-5`
-   - `claude-sonnet-4-5`
-   - `gemini-2.0-flash`
+2. 常见模型名（需带提供商前缀，也可填 Combo 名称）:
+   - `cc/claude-opus-4-7`（上游 README 示例）
+   - `cc/claude-sonnet-4-6`
+   - `cx/gpt-5.3-codex`
+   - `glm/glm-5.1`
+   - `kr/claude-sonnet-4.5`
 
 ### 6. 保存配置
 
@@ -69,10 +67,10 @@ https://9router.com
 你的 Cline 设置应如下所示:
 
 ```
-API Provider: Ollama
+API Provider: OpenAI Compatible
 Base URL: http://localhost:20128/v1
-API Key: sk-9router-xxxxxxxxxxxxx
-Model: gpt-4
+API Key: [从 9Router 仪表盘复制]
+Model: cc/claude-opus-4-7
 ```
 
 ## 可用模型
@@ -81,11 +79,11 @@ Model: gpt-4
 
 | 模型名 | 提供商 | 描述 |
 |------------|----------|-------------|
-| `gpt-4` | OpenAI | GPT-4 Turbo |
-| `gpt-4o` | OpenAI | GPT-4 Optimized |
-| `claude-opus-4-5` | Anthropic | Claude Opus 4.5 |
-| `claude-sonnet-4-5` | Anthropic | Claude Sonnet 4.5 |
-| `gemini-2.0-flash` | Google | Gemini 2.0 Flash |
+| `cc/claude-opus-4-7` | Claude Code | 上游 README 的示例模型 |
+| `cc/claude-sonnet-4-6` | Claude Code | 平衡速度与质量 |
+| `cx/gpt-5.3-codex` | OpenAI Codex | 编码任务 |
+| `glm/glm-5.1` | GLM | 低价备用 |
+| `kr/claude-sonnet-4.5` | Kiro | 免费层兜底 |
 
 ## 使用
 
@@ -118,7 +116,7 @@ Model: gpt-4
 
 ### "Connection Failed" 错误
 
-1. 确认 9Router 正在运行:`curl http://localhost:20128/health`
+1. 确认 9Router 正在运行:`curl http://localhost:20128/api/health`
 2. 确认 base URL 正确且包含 `/v1`
 3. 确保防火墙没有阻止 20128 端口
 4. 尝试重启 VSCode
@@ -126,8 +124,8 @@ Model: gpt-4
 ### "Invalid API Key" 错误
 
 1. 在 9Router 仪表盘中确认 API key
-2. 确保复制了包含 `sk-9router-` 前缀在内的完整 key
-3. 检查 API key 是否过期
+2. 确保复制了完整的 key
+3. 检查 API key 是否已停用或过期（v0.6.1 起密钥可设置过期时间与用量限额）
 4. 尝试重新生成 API key
 
 ### "Model Not Found" 错误
@@ -135,7 +133,7 @@ Model: gpt-4
 1. 确认模型名与 9Router 配置完全一致
 2. 检查 9Router 仪表盘中提供商连接是否激活
 3. 确认连接的提供商中包含该模型
-4. 尝试使用完整模型名(例如用 `openai/gpt-4` 代替 `gpt-4`)
+4. 确认模型名带提供商前缀（例如 `cc/claude-opus-4-7`）
 
 ### Cline 无响应
 
@@ -150,7 +148,7 @@ Model: gpt-4
 
 使用 9Router 云端 endpoint 而非 localhost:
 
-1. 在 Cline 设置中将 Base URL 设为:`https://9router.com`
+1. 在 Cline 设置中将 Base URL 设为:`https://9router.com/v1`
 2. 确保已在 9Router 云端仪表盘中配置 API key
 3. 确保云端 endpoint 已激活且可访问
 
@@ -172,7 +170,7 @@ Model: gpt-4
 
 ## 最佳实践
 
-1. **使用合适的模型**:简单任务用更快的模型(如 Haiku 或 Flash),复杂任务用更强的模型(如 Opus 或 GPT-4)
+1. **使用合适的模型**:简单任务用更快的模型(如 Haiku 或 Flash),复杂任务用更强的模型(如 Opus)
 2. **监控使用**:在 9Router 仪表盘查看用量统计和成本
 3. **管理上下文**:保持对话聚焦以减少 token 用量
 4. **切换模型**:根据任务复杂度切换模型,优化成本和性能

@@ -28,7 +28,7 @@ Content-Type: application/json
 
 `model` 可以是：
 
-- 提供商前缀模型：`cc/claude-sonnet-4-5`、`glm/glm-4.7`、`kr/claude-sonnet-4.5`
+- 提供商前缀模型：`cc/claude-sonnet-4-6`、`glm/glm-4.7`、`kr/claude-sonnet-4.5`
 - 仪表盘里创建的 Combo 名称
 
 ## Claude Messages
@@ -40,7 +40,7 @@ Content-Type: application/json
 anthropic-version: 2023-06-01
 
 {
-  "model": "cc/claude-sonnet-4-5",
+  "model": "cc/claude-sonnet-4-6",
   "max_tokens": 4096,
   "messages": [
     {"role": "user", "content": "Hello"}

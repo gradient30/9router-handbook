@@ -82,12 +82,12 @@ Model: 任意 9Router 模型(cc/*, cx/*, glm/*, 等)
 
 ### Claude 模型(Anthropic)
 - `cc/claude-opus-4-7`
-- `cc/claude-sonnet-4-5`
+- `cc/claude-sonnet-4-6`
 - `cc/claude-haiku-4-5`
 
 ### DeepSeek 模型
 - `cx/gpt-5.5`
-- `cx/deepseek-reasoner`
+- `deepseek/deepseek-reasoner`
 
 ### GLM 模型(Zhipu AI)
 - `glm/glm-4.7`
@@ -106,7 +106,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="cc/claude-sonnet-4-5",
+    model="cc/claude-sonnet-4-6",
     messages=[
         {"role": "user", "content": "Hello, how are you?"}
     ]
@@ -126,7 +126,7 @@ const client = new OpenAI({
 });
 
 const response = await client.chat.completions.create({
-  model: "cc/claude-sonnet-4-5",
+  model: "cc/claude-sonnet-4-6",
   messages: [
     { role: "user", content: "Hello, how are you?" }
   ]
@@ -142,7 +142,7 @@ curl http://localhost:20128/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer your-api-key-from-dashboard" \
   -d '{
-    "model": "cc/claude-sonnet-4-5",
+    "model": "cc/claude-sonnet-4-6",
     "messages": [
       {"role": "user", "content": "Hello, how are you?"}
     ]
@@ -165,7 +165,7 @@ Authorization: Bearer your-api-key-from-dashboard
 **Body:**
 ```json
 {
-  "model": "cc/claude-sonnet-4-5",
+  "model": "cc/claude-sonnet-4-6",
   "messages": [
     {"role": "user", "content": "Hello, how are you?"}
   ],
@@ -181,7 +181,7 @@ from langchain.chat_models import ChatOpenAI
 from langchain.schema import HumanMessage
 
 llm = ChatOpenAI(
-    model_name="cc/claude-sonnet-4-5",
+    model_name="cc/claude-sonnet-4-6",
     openai_api_key="your-api-key-from-dashboard",
     openai_api_base="http://localhost:20128/v1",
     temperature=0.7
@@ -198,7 +198,7 @@ print(response.content)
 from llama_index.llms import OpenAI
 
 llm = OpenAI(
-    model="cc/claude-sonnet-4-5",
+    model="cc/claude-sonnet-4-6",
     api_key="your-api-key-from-dashboard",
     api_base="http://localhost:20128/v1"
 )
@@ -253,7 +253,7 @@ const client = new OpenAI({
 
 async function streamResponse(prompt) {
   const stream = await client.chat.completions.create({
-    model: "cc/claude-sonnet-4-5",
+    model: "cc/claude-sonnet-4-6",
     messages: [{ role: "user", content: prompt }],
     stream: true
   });
@@ -278,7 +278,7 @@ client = OpenAI(
 )
 
 models = [
-    "cc/claude-sonnet-4-5",
+    "cc/claude-sonnet-4-6",
     "cx/gpt-5.5",
     "glm/glm-4.7"
 ]
@@ -304,7 +304,7 @@ for model in models:
 # .env file
 ROUTER_API_KEY=your-api-key-from-dashboard
 ROUTER_BASE_URL=http://localhost:20128/v1
-ROUTER_MODEL=cc/claude-sonnet-4-5
+ROUTER_MODEL=cc/claude-sonnet-4-6
 ```
 
 ```python
@@ -329,7 +329,7 @@ client = OpenAI(
 
 try:
     response = client.chat.completions.create(
-        model="cc/claude-sonnet-4-5",
+        model="cc/claude-sonnet-4-6",
         messages=[{"role": "user", "content": "Hello"}]
     )
     print(response.choices[0].message.content)
@@ -352,7 +352,7 @@ def chat_with_retry(prompt, max_retries=3):
     for attempt in range(max_retries):
         try:
             response = client.chat.completions.create(
-                model="cc/claude-sonnet-4-5",
+                model="cc/claude-sonnet-4-6",
                 messages=[{"role": "user", "content": prompt}]
             )
             return response.choices[0].message.content

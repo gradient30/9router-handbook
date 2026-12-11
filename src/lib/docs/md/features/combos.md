@@ -12,7 +12,7 @@
 ```
 组合名: premium-coding
 模型:
-  1. cc/claude-opus-4-5-20251101 (首选)
+  1. cc/claude-opus-4-7 (首选)
   2. glm/glm-4.7 (#1 配额耗尽时)
   3. minimax/MiniMax-M2.7 (#2 配额耗尽时)
 ```
@@ -79,7 +79,7 @@ glm/glm-4.7 → minimax/MiniMax-M2.7 → kr/claude-sonnet-4.5
 
 ### 3. 保障 24/7 可用
 ```
-cc/claude-opus → cx/gpt-5.2-codex → glm/glm-4.7 → kr/claude-sonnet-4.5
+cc/claude-opus → cx/gpt-5.3-codex → glm/glm-4.7 → kr/claude-sonnet-4.5
 
 → 末尾总是放免费层
 → 永不耗尽配额
@@ -88,7 +88,7 @@ cc/claude-opus → cx/gpt-5.2-codex → glm/glm-4.7 → kr/claude-sonnet-4.5
 
 ### 4. 质量优化
 ```
-cc/claude-opus-4-5 → cx/gpt-5.2-codex → gc/gemini-3-pro
+cc/claude-opus-4-7 → cx/gpt-5.3-codex → gc/gemini-3-pro
 
 → 优先最好的模型
 → 回退到其他高端模型
@@ -126,7 +126,7 @@ premium-coding
 
 **选择模型:**
 ```
-1. cc/claude-opus-4-5-20251101
+1. cc/claude-opus-4-7
 2. glm/glm-4.7
 3. minimax/MiniMax-M2.7
 ```
@@ -160,7 +160,7 @@ Cursor/Cline/任意工具:
 
 名称: premium-coding
 模型:
-  1. cc/claude-opus-4-5-20251101
+  1. cc/claude-opus-4-7
   2. glm/glm-4.7
   3. minimax/MiniMax-M2.7
 ```
@@ -174,7 +174,7 @@ Cursor IDE:
 **行为:**
 ```
 早上(全新配额):
-  请求 → cc/claude-opus-4-5 ✅
+  请求 → cc/claude-opus-4-7 ✅
 
 下午(Claude 配额用完):
   请求 → glm/glm-4.7 ✅ (自动切换)
@@ -261,7 +261,7 @@ Claude Desktop:
 ```
 请求 → kr/claude-sonnet-4.5
   ✅ 可用 → 使用 Kiro
-  ❌ 错误 → 尝试 Qwen
+  ❌ 错误 → 尝试 OpenCode Free
   ❌ 错误 → 尝试 Kiro
 ```
 
@@ -284,8 +284,8 @@ Claude Desktop:
 
 名称: quality-first
 模型:
-  1. cc/claude-opus-4-5-20251101
-  2. cx/gpt-5.2-codex
+  1. cc/claude-opus-4-7
+  2. cx/gpt-5.3-codex
   3. gc/gemini-3-pro-preview
 ```
 
@@ -298,8 +298,8 @@ Codex CLI:
 
 **行为:**
 ```
-请求 → cc/claude-opus-4-5
-  ❌ 配额用完 → cx/gpt-5.2-codex
+请求 → cc/claude-opus-4-7
+  ❌ 配额用完 → cx/gpt-5.3-codex
   ❌ 配额用完 → gc/gemini-3-pro-preview
   ❌ 全部用完 → 返回错误(无低价回退)
 ```
@@ -318,8 +318,8 @@ Codex CLI:
 名称: multi-sub
 模型:
   1. kr/claude-sonnet-4.5 (Kiro 免费额度)
-  2. cc/claude-opus-4-5-20251101 (Pro 订阅)
-  3. cx/gpt-5.2-codex (Plus 订阅)
+  2. cc/claude-opus-4-7 (Pro 订阅)
+  3. cx/gpt-5.3-codex (Plus 订阅)
   4. gh/gpt-5 (Copilot 订阅)
   5. glm/glm-4.7 (低价备用)
   6. kr/claude-sonnet-4.5 (免费应急)
@@ -327,7 +327,7 @@ Codex CLI:
 
 **月成本(200M tokens):**
 ```
-50M 通过 Gemini CLI: $0(免费层)
+50M 通过 Kiro / OpenCode Free: $0(免费层)
 80M 通过 Claude Code: $0(订阅)
 40M 通过 Codex: $0(订阅)
 20M 通过 Copilot: $0(订阅)
@@ -349,7 +349,7 @@ Codex CLI:
 
 名称: reset-optimized
 模型:
-  1. cc/claude-opus-4-5 (5h 重置, 早上用)
+  1. cc/claude-opus-4-7 (5h 重置, 早上用)
   2. gc/gemini-3-flash (每日 1K, 下午用)
   3. glm/glm-4.7 (每日 10AM 重置, 晚上用)
   4. minimax/MiniMax-M2.7 (5h 滚动, 夜里用)
@@ -359,7 +359,7 @@ Codex CLI:
 **日常安排:**
 ```
 08:00 - 13:00: Claude Code(全新 5h 配额)
-13:00 - 18:00: Gemini CLI(每日 1K 配额)
+13:00 - 18:00: Kiro / OpenCode Free(免费层)
 18:00 - 22:00: GLM(次日 10AM 重置)
 22:00 - 08:00: MiniMax(5h 滚动)或 Kiro / OpenCode Free
 ```
@@ -457,7 +457,7 @@ cc/claude-opus → glm/glm-4.7
 
 ```
 生产代码:
-cc/claude-opus → cx/gpt-5.2-codex → glm/glm-4.7
+cc/claude-opus → cx/gpt-5.3-codex → glm/glm-4.7
 
 简单任务:
 glm/glm-4.7 → kr/claude-sonnet-4.5
@@ -470,7 +470,7 @@ kr/claude-sonnet-4.5 → qw/qwen3-coder-plus
 
 ```
 早上组合(配额刚刷新):
-cc/claude-opus → cx/gpt-5.2-codex
+cc/claude-opus → cx/gpt-5.3-codex
 
 晚上组合(配额大概率耗尽):
 glm/glm-4.7 → minimax/MiniMax-M2.7 → kr/claude-sonnet-4.5
@@ -517,7 +517,7 @@ quality-first: 生产代码
 
 ```
 仪表盘 → 组合 → 编辑 → 模型:
-  ✅ cc/claude-opus-4-5(启用)
+  ✅ cc/claude-opus-4-7(启用)
   ❌ glm/glm-4.7(暂时禁用)
   ✅ kr/claude-sonnet-4.5(启用)
 ```

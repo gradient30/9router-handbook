@@ -163,7 +163,7 @@
    - Linux: `sudo ufw allow 20128`
 
 4. **使用云端 endpoint:**
-   如果 localhost 不行(例如 Cursor IDE):
+   如果 localhost 不行（例如 Cursor 无法访问本地地址时）:
    ```
    Endpoint: https://9router.com/v1
    ```
@@ -236,8 +236,8 @@
 
 2. **检查模型 ID 格式:**
    ```
-   正确: cc/claude-opus-4-5-20251101
-   错误: claude-opus-4-5-20251101
+   正确: cc/claude-opus-4-7
+   错误: claude-opus-4-7（缺少 cc/ 前缀）
    
    格式: [provider-prefix]/[model-name]
    ```
@@ -282,7 +282,7 @@
 3. **使用流式响应:**
    ```json
    {
-     "model": "cc/claude-opus-4-5",
+     "model": "cc/claude-opus-4-7",
      "messages": [...],
      "stream": true
    }

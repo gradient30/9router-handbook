@@ -34,7 +34,7 @@ npm install -g 9router
 
 #### 方式 A:OAuth(订阅型提供商)
 
-**适用于:** Claude Code、Codex、Gemini CLI、GitHub Copilot
+**适用于:** Claude Code、Codex、GitHub Copilot、Cursor 等
 
 ```
 仪表盘 → 提供商 → 连接 [提供商]
@@ -155,15 +155,15 @@ CLI 中使用: premium-coding
 ### 订阅型模型(优先使用)
 
 **Claude Code (`cc/`)** - Pro/Max 订阅:
-- `cc/claude-opus-4-7` - Claude 4.5 Opus
-- `cc/claude-sonnet-4-5` - Claude 4.5 Sonnet
+- `cc/claude-opus-4-7` - Claude Opus 4.7
+- `cc/claude-sonnet-4-6` - Claude Sonnet 4.6
 - `cc/claude-haiku-4-5` - Claude 4.5 Haiku
 
 **Codex (`cx/`)** - Plus/Pro 订阅:
 - `cx/gpt-5.5` - GPT 5.5
 - `cx/gpt-5.4` - GPT 5.4
 - `cx/gpt-5.3-codex` - GPT 5.3 Codex
-- `cx/gpt-5.2-codex` - GPT 5.2 Codex
+- `cx/gpt-5.3-codex` - GPT 5.2 Codex
 - `cx/gpt-5.1-codex-max` - GPT 5.1 Codex Max
 
 **Gemini CLI (`gc/`)** - 免费层已停用，仅在仍可用时参考:
@@ -242,7 +242,7 @@ CLI 中使用: premium-coding
 ```
 日常安排:
 1. 早上: 全新的 Claude Code 配额(5h 重置)
-2. 下午: 切换到 Gemini CLI(每日 1K)
+2. 下午: 切换到 Kiro / OpenCode Free 等免费层
 3. 晚上: GLM 每日配额(次日 10AM 重置)
 4. 深夜: MiniMax(5h 滚动)或 Kiro / OpenCode Free(免费)
 
