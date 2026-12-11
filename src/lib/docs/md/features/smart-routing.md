@@ -54,7 +54,7 @@
 ### 场景 1:订阅配额耗尽
 
 ```
-用户请求 → cc/claude-opus-4-5
+用户请求 → cc/claude-opus-4-7
            ↓ 配额耗尽(达到 5 小时限制)
            自动切换 → glm/glm-4.7
            ↓ 每日配额耗尽
@@ -70,7 +70,7 @@
 ### 场景 2:速率限制
 
 ```
-用户请求 → cx/gpt-5.2-codex
+用户请求 → cx/gpt-5.3-codex
            ↓ 速率受限(请求过多)
            自动切换 → glm/glm-4.7
            ↓
@@ -80,7 +80,7 @@
 ### 场景 3:提供商不可用
 
 ```
-用户请求 → cc/claude-opus-4-5
+用户请求 → cc/claude-opus-4-7
            ↓ 提供商错误(503)
            自动切换 → 下一个可用模型
            ↓
@@ -100,11 +100,11 @@
 
 ### 优先级示例
 
-对 `cc/claude-opus-4-5` 的请求:
+对 `cc/claude-opus-4-7` 的请求:
 
 ```
 1. 检查 Claude Code 配额
-   ✅ 可用 → 使用 cc/claude-opus-4-5
+   ✅ 可用 → 使用 cc/claude-opus-4-7
    ❌ 耗尽 → 继续步骤 2
 
 2. 检查回退层(若已配置)
@@ -151,7 +151,7 @@
 
 自定义顺序示例:
 ```
-第 1 层: Gemini CLI → Claude Code → Codex
+第 1 层: Claude Code → Codex → GitHub Copilot
 第 2 层: MiniMax → GLM → Kimi
 第 3 层: Kiro → OpenCode Free → Vertex
 ```
@@ -172,14 +172,14 @@
 
 **设置:**
 ```
-Model: cc/claude-opus-4-5-20251101
+Model: cc/claude-opus-4-7
 Fallback: 自动(默认 3 层)
 ```
 
 **行为:**
 ```
 早上(全新配额):
-  请求 → cc/claude-opus-4-5 ✅
+  请求 → cc/claude-opus-4-7 ✅
 
 下午(配额耗尽):
   请求 → glm/glm-4.7 ✅ (自动切换)
@@ -230,7 +230,7 @@ Fallback: 自动(默认 3 层)
 
 **行为:**
 ```
-请求 → cc/claude-opus-4-5
+请求 → cc/claude-opus-4-7
   ✅ 配额可用 → 成功
   ❌ 配额耗尽 → 返回错误(无回退)
 ```
@@ -268,7 +268,7 @@ Fallback: qw/qwen3-coder-plus → kr/claude-sonnet-4.5
 
 **示例组合:**
 ```
-cc/claude-opus-4-5 → glm/glm-4.7 → kr/claude-sonnet-4.5
+cc/claude-opus-4-7 → glm/glm-4.7 → kr/claude-sonnet-4.5
 ```
 
 ### 2. 成本优化
@@ -296,7 +296,7 @@ gc/gemini-3-flash-preview → glm/glm-4.7 → kr/claude-sonnet-4.5
 
 **示例组合:**
 ```
-cc/claude-opus-4-5 → cx/gpt-5.2-codex → glm/glm-4.7
+cc/claude-opus-4-7 → cx/gpt-5.3-codex → glm/glm-4.7
 ```
 
 ### 4. 24/7 可用性
@@ -310,7 +310,7 @@ cc/claude-opus-4-5 → cx/gpt-5.2-codex → glm/glm-4.7
 
 **示例组合:**
 ```
-cc/claude-opus-4-5 → glm/glm-4.7 → minimax/MiniMax-M2.7 → kr/claude-sonnet-4.5
+cc/claude-opus-4-7 → glm/glm-4.7 → minimax/MiniMax-M2.7 → kr/claude-sonnet-4.5
 ```
 
 **结果**:永不耗尽配额,随时编码。
@@ -333,7 +333,7 @@ cc/claude-opus-4-5 → glm/glm-4.7 → minimax/MiniMax-M2.7 → kr/claude-sonnet
 **日常安排示例:**
 ```
 08:00 - 13:00: Claude Code(全新 5h 配额)
-13:00 - 18:00: Gemini CLI(每日 1K 配额)
+13:00 - 18:00: Kiro / OpenCode Free(免费层)
 18:00 - 22:00: GLM-4.7(便宜,10AM 重置)
 22:00 - 08:00: MiniMax 或 Kiro / OpenCode Free
 ```
@@ -347,7 +347,7 @@ cc/claude-opus-4-5 → glm/glm-4.7 → minimax/MiniMax-M2.7 → kr/claude-sonnet
 ```
 仪表盘 → 配额概览:
   Claude Code: 剩余 2.5h / 5h (50%)
-  Gemini CLI: 今日 450 / 1000 次请求
+  Kiro: 本月 22 / 50 credits
   GLM-4.7: 5M / 10M tokens (8h 后重置)
   MiniMax: 3M / 5M tokens (5h 滚动)
 ```

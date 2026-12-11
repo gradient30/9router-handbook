@@ -141,15 +141,12 @@ PORT=20128 HOSTNAME=0.0.0.0 NEXT_PUBLIC_BASE_URL=http://localhost:20128 npm run 
 ### 检查服务器状态
 
 ```bash
-curl http://localhost:20128/health
+curl http://localhost:20128/api/health
 ```
 
 **预期响应:**
 ```json
-{
-  "status": "ok",
-  "version": "1.0.0"
-}
+{ "ok": true }
 ```
 
 ### 列出可用模型
@@ -165,7 +162,7 @@ curl http://localhost:20128/v1/models \
   "object": "list",
   "data": [
     {
-      "id": "cc/claude-opus-4-5-20251101",
+      "id": "cc/claude-opus-4-7",
       "object": "model",
       "created": 1234567890,
       "owned_by": "claude-code"
@@ -181,7 +178,7 @@ curl http://localhost:20128/v1/chat/completions \
   -H "Authorization: Bearer your-api-key" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "cc/claude-opus-4-5-20251101",
+    "model": "cc/claude-opus-4-7",
     "messages": [
       {"role": "user", "content": "Hello!"}
     ]

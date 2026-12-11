@@ -208,14 +208,14 @@ API Key: your-kimi-api-key
 **步骤 4:在 CLI 中使用**
 
 ```
-Model: kimi/kimi-latest
+Model: kimi/kimi-k2.5
 ```
 
 ### 可用模型
 
 | 模型 ID | 描述 | 上下文 | 最佳场景 |
 |----------|-------------|---------|----------|
-| `kimi/kimi-latest` | Kimi Latest | 200K | 通用编码 |
+| `kimi/kimi-k2.5` | Kimi Latest | 200K | 通用编码 |
 
 ### 专业建议
 
@@ -271,7 +271,7 @@ Settings → Models → Advanced:
 
 名称: cheap-backup
 模型:
-  1. cc/claude-opus-4-5 (订阅主力)
+  1. cc/claude-opus-4-7 (订阅主力)
   2. glm/glm-4.7 (低价备用, 每日重置)
   3. minimax/MiniMax-M2.7 (最便宜的回退)
   4. kr/claude-sonnet-4.5 (免费应急)
@@ -327,7 +327,7 @@ CLI 中使用: cheap-backup
 5. Kiro / OpenCode Free(免费应急)
 
 月成本示例(100M tokens):
-- 60M 通过 Gemini CLI: $0(免费)
+- 60M 通过 Kiro / OpenCode Free: $0(免费层额度内)
 - 30M 通过 Claude Code: $0(订阅)
 - 8M 通过 GLM: $4.80
 - 2M 通过 MiniMax: $0.40

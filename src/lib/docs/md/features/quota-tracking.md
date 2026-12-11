@@ -32,10 +32,10 @@
 └─────────────────────────────────────────────┘
 
 ┌─────────────────────────────────────────────┐
-│ Gemini CLI (gc/)                            │
+│ Kiro (kr/)                                  │
 │ ████████░░░░░░░░░░░░ 450 / 1000 (45%)      │
 │ 每日重置剩余: 18h 30m                       │
-│ 本月: 45K / 50 credits (示意)               │
+│ 本月: 22 / 50 credits (示意)                │
 │ 成本: $0(免费层)                           │
 └─────────────────────────────────────────────┘
 
@@ -72,7 +72,7 @@
 仪表盘 → 活动 → 最近请求
 
 请求 #1234
-模型: cc/claude-opus-4-5-20251101
+模型: cc/claude-opus-4-7
 时间戳: 2026-02-04 04:15:32
 
 Tokens:
@@ -103,7 +103,7 @@ Tokens:
 仪表盘 → 分析 → Token 使用
 
 今日(2026-02-04):
-  cc/claude-opus-4-5: 15M tokens($0,订阅)
+  cc/claude-opus-4-7: 15M tokens($0,订阅)
   glm/glm-4.7: 8M tokens($4.80)
   kr/claude-sonnet-4.5: 3M tokens($0,免费)
   
@@ -143,12 +143,14 @@ Tokens:
   重置剩余: 1h 30m
 ```
 
-**Gemini CLI(免费)**
+**Kiro（免费层，约 50 credits/月）**
+
+> Gemini CLI、iFlow、Qwen Code 的免费层已在 2026 年停用，下面以当前推荐的 Kiro 为例。
+
 ```
-配额类型: 请求次数 + 月度 tokens
-每日上限: 1,000 次请求
-月度上限: 180,000 次补全
-重置: 每日 00:00 UTC + 每月 1 日
+配额类型: credits
+月度上限: 约 50 credits（新账号前 30 天另有试用 credits）
+重置: 每月
 
 仪表盘显示:
   今日: 450 / 1,000 次请求 (45%)
@@ -232,7 +234,7 @@ Tokens:
 
 订阅型提供商: $0
   Claude Code: 15M tokens($0,包含)
-  Gemini CLI: 3M tokens($0,免费层)
+  Kiro: 3M tokens($0,免费层)
 
 付费提供商: $4.80
   GLM-4.7: 8M tokens($4.80)
@@ -241,7 +243,7 @@ Tokens:
     合计: $4.80
 
 免费提供商: $0
-  iFlow: 3M tokens($0)
+  OpenCode Free: 3M tokens($0)
 
 今日合计: $4.80
 ```
@@ -324,7 +326,7 @@ Tokens:
   请求: 15,234
   Tokens: 320M
   成本: $52.00
-  Top 模型: cc/claude-opus-4-5 (45%)
+  Top 模型: cc/claude-opus-4-7 (45%)
 ```
 
 ### 按模型使用
@@ -333,7 +335,7 @@ Tokens:
 仪表盘 → 分析 → 模型
 
 Top 模型(本月):
-1. cc/claude-opus-4-5: 145M tokens (45%)
+1. cc/claude-opus-4-7: 145M tokens (45%)
 2. glm/glm-4.7: 95M tokens (30%)
 3. kr/claude-sonnet-4.5: 50M tokens (16%)
 4. minimax/MiniMax-M2.7: 20M tokens (6%)
@@ -344,7 +346,7 @@ Top 模型(本月):
   glm/glm-4.7: $45.00
   kr/claude-sonnet-4.5: $0(免费)
   minimax/MiniMax-M2.7: $7.00
-  gc/gemini-3-flash: $0(免费)
+  kr/glm-5: $0(免费)
 ```
 
 ### 按时间使用
@@ -419,7 +421,7 @@ budget-combo:
 ⚠️ GLM-4.7 配额已用 90%
    剩余 1M tokens(5h 后重置)
    
-✅ Gemini CLI 配额已重置
+✅ Kiro 配额已重置
    1,000 次请求可用(每日上限)
 ```
 
@@ -486,7 +488,7 @@ budget-combo:
 ```
 早晨检查:
   ✅ Claude Code: 5h 可用(刚重置)
-  ✅ Gemini CLI: 1K 请求可用
+  ✅ Kiro: 本月 credits 可用
   ⚠️ GLM-4.7: 剩 2M tokens(10AM 重置)
   
 行动: 早上工作用 Claude Code
@@ -529,7 +531,7 @@ budget-combo:
 ```
 仪表盘 → 配额 → 重置日程:
   Claude Code: 5h 滚动 + 每周一
-  Gemini CLI: 每日 00:00 UTC + 每月 1 日
+  Kiro: 每月
   GLM-4.7: 每日 10:00 AM 北京时间
   MiniMax: 5h 滚动窗口
 ```
@@ -550,7 +552,7 @@ budget-combo:
   - 10% 通过免费层($0)
   
 优化:
-  - 增加 Gemini CLI 用量(免费)
+  - 增加 Kiro / OpenCode Free 用量(免费层)
   - 减少 GLM 用量(更贵)
 ```
 
@@ -630,7 +632,7 @@ Response:
   },
   "byModel": [
     {
-      "model": "cc/claude-opus-4-5",
+      "model": "cc/claude-opus-4-7",
       "requests": 456,
       "tokens": 15000000,
       "cost": 0

@@ -134,7 +134,7 @@ COPY . .
 RUN npm run build
 
 # Expose ports
-EXPOSE 3000 20128
+EXPOSE 20128
 
 # Set environment variables
 ENV NODE_ENV=production

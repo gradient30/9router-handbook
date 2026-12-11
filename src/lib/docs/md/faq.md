@@ -46,8 +46,8 @@
 
 ### 第 3 层:免费(应急)
 - **Kiro / OpenCode Free / Vertex**:当前推荐免费层（额度内）
-- **Qwen**:3 个免费模型(Qwen3 Coder Plus/Flash、Vision)
-- **Kiro**:2 个免费模型(Claude Sonnet 4.5、Haiku 4.5)
+
+> iFlow、Qwen Code、Gemini CLI 的免费层已在 2026 年停用。
 
 **目标:** 当其他配额都受限时零成本回退!
 
@@ -60,8 +60,9 @@
 **可用的免费层提供商:**
 - **Kiro** - 约 50 credits/月（Claude 4.5 等）
 - **OpenCode Free** - 无鉴权兜底（模型列表浮动）
-- **Qwen** - 3 个无限模型(免费 OAuth)
-- **Kiro** - Claude Sonnet/Haiku(免费 AWS Builder ID)
+- **Vertex AI** - 新 GCP 账号试用额度（走 Vertex AI Studio 端点）
+
+> iFlow、Qwen Code、Gemini CLI 的免费层已在 2026 年停用。
 
 **只用免费层提供商,就可以永久免费编码!**
 
@@ -110,7 +111,7 @@
 
 ```
 示例组合: "premium-coding"
-1. cc/claude-opus-4-5(订阅主力)
+1. cc/claude-opus-4-7(订阅主力)
 2. glm/glm-4.7(低价备用)
 3. kr/claude-sonnet-4.5（免费应急）
 
@@ -148,7 +149,7 @@
 
 **配额类型:**
 - **5 小时滚动** - Claude Code、Codex、MiniMax
-- **每日重置** - Gemini CLI(每日 1K)、GLM(10AM)
+- **每日重置** - GLM(10AM) 等
 - **每周重置** - Claude Code、Codex(额外配额)
 - **每月重置** - 视提供商而定（如 Copilot）；免费层见 Kiro credits
 
@@ -164,17 +165,22 @@
 
 ## 9Router 能配合 Cursor 使用吗?
 
-**可以,但 Cursor 需要使用云端 endpoint。**
+**可以。** 上游 README 的 Cursor 配置使用本地地址:
 
-**问题:** Cursor IDE 不支持 localhost endpoint。
+```
+Cursor Settings → Models → Advanced:
+  OpenAI API Base URL: http://localhost:20128/v1
+  OpenAI API Key: [从仪表盘获取]
+  Model: cc/claude-opus-4-7
+```
 
-**解决方案:** 使用 9Router 云端部署:
+如果 Cursor 无法访问本地地址（上游仪表盘的 Cursor 卡片仍提示 Cursor 经自己的服务器转发请求），可改用 9Router 隧道或云端 endpoint：
 
 ```
 Cursor Settings → Models → Advanced:
   OpenAI API Base URL: https://9router.com/v1
   OpenAI API Key: [从仪表盘获取]
-  Model: cc/claude-opus-4-5-20251101
+  Model: cc/claude-opus-4-7
 ```
 
 **替代方案:** 在 VPS 上自托管,使用公开域名:
