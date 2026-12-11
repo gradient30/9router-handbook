@@ -71,8 +71,43 @@ Authorization: Bearer your-api-key
 | `GET` | `/v1beta/models` | Gemini 风格目录 |
 | `POST` | `/v1beta/models/{path}` | Gemini `generateContent` |
 | `POST` | `/v1/api/chat` | Ollama 风格转换 |
-| `POST` | `/v1/videos` | xAI Grok Imagine 视频（需对应提供商） |
+| `GET` | `/v1/models/{model}` | 单个模型信息 |
+| `GET` | `/v1/models/info` | 模型详情 |
+| `POST` | `/v1/responses/compact` | OpenAI Responses 上下文压缩 |
+| `POST` | `/v1/embeddings` | 向量 Embedding |
+| `POST` | `/v1/audio/speech` | 文本转语音（TTS） |
+| `POST` | `/v1/audio/transcriptions` | 语音转文字（STT） |
+| `GET` | `/v1/audio/voices` | TTS 音色列表 |
+| `POST` | `/v1/images/generations` | 图像生成 |
+| `POST` | `/v1/videos/generations` | 视频生成（如 xAI Grok Imagine、Runway） |
+| `POST` | `/v1/videos/edits` | 视频编辑 |
+| `POST` | `/v1/videos/extensions` | 视频扩展 |
+| `GET` | `/v1/videos/{id}` | 查询视频任务状态 |
+| `POST` | `/v1/search` | 网页搜索 |
+| `POST` | `/v1/web/fetch` | 网页抓取 |
+| `POST` | `/v1/systemone` | System One 决策模型 |
+| `POST` | `/v1/api/chat` | Ollama 风格转换 |
+| `GET` | `/api/mcp/{plugin}/sse` | MCP SSE 通道（消息经 `/api/mcp/{plugin}/message` 提交） |
 | `GET` | `/api/health` | 健康检查，成功时 `{"ok":true}` |
+
+> 旧版手册中的 `POST /v1/videos` 已不存在，视频生成请使用 `/v1/videos/generations`。
+
+## API 密钥：限额、过期与访问范围
+
+v0.6.1 起，仪表盘可以为每个 API 密钥设置：
+
+- **周期用量限额**：按美元或 Token 计，周期可选每日 / 每周 / 每月
+- **可选过期时间**
+- **名称与备注**：可随时编辑；每行密钥显示用量进度条
+
+超限或过期时，`/v1` 会返回：
+
+| 情况 | 状态码 | 错误码 | 响应头 |
+|------|------|------|------|
+| 密钥已过期 | `401` | `key_expired` | `x-should-retry: false` |
+| 超出用量限额 | `429` | `quota_exceeded` | `x-should-retry: false` |
+
+另外，密钥可以设为「受限」，只允许调用白名单中的模型 / 提供商 / Combo；不在白名单内时返回 `403`。
 
 ## 在 CLI 中填写
 

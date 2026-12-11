@@ -2,7 +2,7 @@
 
 **把 Claude、Codex、Gemini 等订阅用尽 • 超低价备用约 $0.20/1M tokens • 内置 RTK 再省 20–40% Token**
 
-9Router 是一款本地 AI 模型路由网关：在编码工具与 40+ AI 提供商之间做智能路由、格式翻译与自动回退，最大化订阅价值并压低溢出成本。
+9Router 是一款本地 AI 模型路由网关：在编码工具与 60+ AI 提供商（官网口径；上游 README 写作 40+ 提供商、100+ 模型）之间做智能路由、格式翻译与自动回退，最大化订阅价值并压低溢出成本。
 
 ---
 
@@ -22,6 +22,7 @@
 - ✅ **充分利用订阅** - 跟踪并用完 Claude Code、Codex、Copilot、Cursor 的配额
 - ✅ **超低价备用** - GLM（约 $0.6/1M）、MiniMax M2.7（约 $0.20/1M）
 - ✅ **免费回退** - Kiro、OpenCode Free、Vertex（在免费额度内）
+- ✅ **多账号** - 同一提供商的多个账号轮询 / 按优先级路由
 - ✅ **智能回退** - 订阅 → 低价 → 免费，自动切换
 
 > **重要（2026）:** 官方 README 标明 **iFlow / Qwen Code / Gemini CLI 的免费层已停用**。请改用 **Kiro / OpenCode Free / Vertex** 作为免费层。旧文档中的 iFlow/Qwen 示例仅作历史参考。
@@ -49,6 +50,7 @@
 - **RTK**: 压缩 git/搜索/列表类工具输出，默认开启
 - **Caveman**: 约束输出风格，进一步压低输出 Token
 - **Headroom**: 可选边车，对超长上下文再压缩（见 Docker）
+- **Ponytail**: 注入「懒惰资深开发者」提示，让模型写出最小、YAGNI 优先的代码（Lite / Full / Ultra）
 
 详见 [Token 节省](/docs/features/token-saver)。
 
@@ -63,7 +65,9 @@
 
 适用于所有支持自定义 OpenAI / Anthropic endpoint 的工具:
 
-✅ **Claude Code** • **Codex** • **Cursor** • **Cline** • **OpenClaw** • **Continue** • **Roo** • **Copilot** • **任意 OpenAI 兼容工具**
+✅ **Claude Code** • **Codex** • **Cursor** • **Cline** • **OpenClaw** • **OpenCode** • **Continue** • **Roo** • **Copilot** • **Kilo Code** • **Grok Build** • **任意 OpenAI 兼容工具**
+
+更多工具（Hermes Agent、Factory Droid、Amp、Qwen Code、jcode、Pi、Crush 等）见 [其他工具](/docs/integration/other-tools)。
 
 ### 💰 成本优化
 
@@ -172,7 +176,8 @@ Model: kr/claude-sonnet-4.5
 - [安装指南](getting-started/installation.md) - 详细的设置说明
 - [Token 节省](/docs/features/token-saver) - RTK / Caveman / Headroom
 - [功能特性](features/) - 探索所有能力
-- [更新日志](/changelog) - 同步 GitHub Releases
+- [更多提供商与服务类型](/docs/providers/more) - Google AI Ultra、OpenCode Console、自托管语音 / 向量等
+- [更新日志](/changelog) - 最新版本取自上游 CHANGELOG.md 并汉化
 - [常见问题](faq.md) - 常见问题解答
 
 ---

@@ -1,3 +1,4 @@
+import { LATEST_TITLES } from "./changelog-latest";
 import type { ChangelogRelease, GithubRelease } from "./types";
 
 const SECTION_HEADING: Record<string, string> = {
@@ -25,6 +26,7 @@ const TITLE_PREFIX: Array<[RegExp, string]> = [
 ];
 
 const KNOWN_TITLES: Record<string, string> = {
+  ...LATEST_TITLES,
   "v0.5.35": "新功能：Grok Imagine 视频、Copilot Claude 路由、泰语/波斯语 i18n",
   "v0.5.20": "新功能：思考级别选择器，并在各提供商支持后缀",
   "v0.5.18": "缓存 Token 统计与提供商修复",

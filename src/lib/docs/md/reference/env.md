@@ -27,7 +27,10 @@
 | `DEBUG` | — | Docker 调试 |
 | `HEADROOM_URL` | — | Headroom 代理地址 |
 | `HTTP_PROXY` / `HTTPS_PROXY` / `ALL_PROXY` / `NO_PROXY` | 空 | 访问上游时的出站代理 |
-| `SEARXNG_URL` | — | 内置未认证 web-search 的 SearXNG 端点 |
+| `SEARXNG_URL` | `http://localhost:8888/search` | 内置未认证 web-search 的 SearXNG 端点 |
+| `MINIMAX_CODE_RESPONSE_HEADERS_TIMEOUT_MS` | `FETCH_CONNECT_TIMEOUT_MS`（未设置时 60000） | 等待 MiniMax Code 两个区域上游响应头的最长时间（毫秒） |
+| `RESPONSES_JSON_IDLE_TIMEOUT_MS` | `120000` | 缓冲 JSON 回复时，上游 Responses SSE 两个数据块之间允许的最长空闲时间；超时返回可路由的 504，便于组合回退 |
+| `NINEROUTER_TLS_ECDH_CURVE` | `X25519:P-256:P-384` | TLS 的 ECDH 曲线列表；默认值可让会重置 PQ 混合 ClientHello 的网络正常连接 |
 
 小写代理变量同样支持：`http_proxy`、`https_proxy`、`all_proxy`、`no_proxy`。
 
@@ -52,9 +55,9 @@ export AUTH_COOKIE_SECURE="true"   # 仅在 HTTPS 后
 
 ## 运行时文件
 
-- 主状态：`${DATA_DIR}/db.json` 或 `${DATA_DIR}/db/data.sqlite`
-- 用量：`~/.9router/usage.json`（部分版本仍独立于 `DATA_DIR`）
-- 日志：`~/.9router/log.txt`
+- 主状态：`${DATA_DIR}/db/data.sqlite`（SQLite：提供商、组合、别名、密钥、设置、用量历史）
+- 自动备份：`${DATA_DIR}/db/backups/`
+- 旧版 `${DATA_DIR}/db.json` 会在升级时迁移到 SQLite
 - 可选请求日志：`ENABLE_REQUEST_LOGS=true` 时为 `<repo>/logs/...`
 - Windows 本地路径会参考 `APPDATA`
 

@@ -74,24 +74,29 @@
 ## 支持哪些提供商?
 
 ### 订阅型提供商
-- **Claude Code**(Pro/Max)- Claude 4.5 Opus/Sonnet/Haiku
-- **OpenAI Codex**(Plus/Pro)- GPT 5.2 Codex、GPT 5.1 Codex Max
-- **Gemini CLI**(免费)- Gemini 3 Flash/Pro、2.5 Pro/Flash
-- **GitHub Copilot** - GPT-5、Claude 4.5、Gemini 3
-- **Antigravity**(Google)- Gemini 3 Pro、Claude Sonnet 4.5
+- **Claude Code**(Pro/Max)- Claude Opus / Sonnet / Haiku（上游 CLI 默认映射到 Opus 5、Sonnet 5）
+- **OpenAI Codex**(Plus/Pro)- GPT 5.5、GPT 5.4、GPT 5.3 Codex 等
+- **GitHub Copilot** - GPT-5.4、Claude Opus 4.7、Claude Sonnet 4.6、Gemini 3.1 Pro
+- **Cursor IDE** - Claude 4.6 Opus、GPT 5.3 Codex、Kimi K2.5 等
+- **Antigravity**(Google)- Gemini 4 / 3.x、Claude Sonnet 5.5 / Opus 5.5 等
+- **Google AI Ultra**（`gaip/`，v0.6.1 新增）- Gemini 4 与 Flash-Lite
 
 ### 低价提供商
-- **GLM**(Zhipu AI)- GLM 4.7、GLM 4.6V Vision
-- **MiniMax** - MiniMax M2.7
-- **Kimi**(Moonshot AI)- Kimi Latest
+- **GLM**(Zhipu AI)- GLM 5.1、GLM 5、GLM 4.7
+- **MiniMax** - MiniMax M2.7、M2.5；API Key 目录新增 MiniMax-M4、M3.1 Flash
+- **Kimi**(Moonshot AI)- Kimi K2.5
 - **OpenRouter** - 透传到任意 OpenRouter 模型
 
 ### 免费提供商
+- **Kiro AI** - 约 50 credits/月（Claude 4.5、GLM-5、MiniMax 等）
+- **OpenCode Free** - 无需鉴权，模型列表浮动
 - **Vertex AI** - GCP 试用额度（走 Vertex AI Studio 端点）
-- **Qwen** - 3 个模型(Qwen3 Coder Plus/Flash、Vision)
-- **Kiro** - 2 个模型(Claude Sonnet 4.5、Haiku 4.5)
 
-**合计:15+ 个提供商,50+ 个模型**
+> iFlow、Qwen Code、Gemini CLI 的免费层已在 2026 年停用。
+
+**合计:** 官网口径 60+ 提供商（上游 README 写作 40+ 提供商、100+ 模型），另有 Embedding、TTS、STT、图像、视频、网页搜索 / 抓取等服务类型。
+
+更多新增提供商见 [更多提供商与服务类型](/docs/providers/more)。
 
 详情请见 [提供商文档](providers/subscription.md)。
 
@@ -176,7 +181,7 @@ Cursor Settings → Models → Advanced:
 ```bash
 # 部署到 VPS
 git clone https://github.com/decolua/9router.git
-cd 9router/app
+cd 9router
 npm install && npm run build
 npm start
 
@@ -203,14 +208,14 @@ npm start
 ```bash
 npm install -g 9router
 9router
-→ 仪表盘: http://localhost:3000
+→ 仪表盘: http://localhost:20128/dashboard
 → API: http://localhost:20128/v1
 ```
 
 ### VPS/云
 ```bash
 git clone https://github.com/decolua/9router.git
-cd 9router/app
+cd 9router
 npm install && npm run build
 
 export JWT_SECRET="your-secure-secret"
@@ -222,19 +227,16 @@ npm start
 
 ### Docker
 ```bash
-docker build -t 9router .
 docker run -d \
-  -p 3000:3000 \
-  -e JWT_SECRET="your-secret" \
-  -v 9router-data:/app/data \
-  9router
+  --name 9router \
+  -p 20128:20128 \
+  -v "$HOME/.9router:/app/data" \
+  -e DATA_DIR=/app/data \
+  decolua/9router:latest
 ```
 
 ### Cloudflare Workers
-```bash
-cd 9router/app
-npm run deploy:cloudflare
-```
+上游 README 将 Cloudflare Workers 列为可选部署方式之一，但仓库中没有提供对应的部署脚本；一般建议使用 VPS 或 Docker。
 
 **环境变量:**
 - `JWT_SECRET` - **生产环境必须修改!**
@@ -295,7 +297,7 @@ npm update -g 9router
 
 ### 本地安装
 ```bash
-cd 9router/app
+cd 9router
 git pull origin main
 npm install
 npm run build
@@ -304,13 +306,14 @@ npm start
 
 ### Docker
 ```bash
-docker pull 9router:latest
-docker stop 9router
-docker rm 9router
+docker pull decolua/9router:latest
+docker rm -f 9router
 docker run -d \
-  -p 3000:3000 \
-  -v 9router-data:/app/data \
-  9router:latest
+  --name 9router \
+  -p 20128:20128 \
+  -v "$HOME/.9router:/app/data" \
+  -e DATA_DIR=/app/data \
+  decolua/9router:latest
 ```
 
 **查看版本:**
@@ -319,7 +322,7 @@ docker run -d \
 ```
 
 **破坏性变更:**
-- 查看 [CHANGELOG.md](https://github.com/decolua/9router/blob/main/CHANGELOG.md)
+- 查看 [CHANGELOG.md](https://github.com/decolua/9router/blob/master/CHANGELOG.md)
 - 大版本更新前备份 `~/.9router`
 - 阅读大版本的迁移指南
 
@@ -370,7 +373,7 @@ docker run -d \
 
 5. **添加提供商:**
    - 实现新的 provider adapter
-   - 参考 `app/lib/providers/` 中的示例
+   - 参考 `open-sse/providers/registry/` 中的示例
 
 **贡献指南:**
 - 遵循现有代码风格
@@ -378,13 +381,13 @@ docker run -d \
 - 更新文档
 - 提交保持原子化、描述清晰
 
-详情见 [CONTRIBUTING.md](https://github.com/decolua/9router/blob/main/CONTRIBUTING.md)。
+详情见 [CONTRIBUTING.md](https://github.com/decolua/9router)。
 
 ---
 
 ## 需要更多帮助?
 
-- **文档:** [9router.com/docs](https://9router.com/docs)
+- **文档:** [9router.com](https://9router.com)
 - **GitHub:** [github.com/decolua/9router](https://github.com/decolua/9router)
 - **Issues:** [github.com/decolua/9router/issues](https://github.com/decolua/9router/issues)
 - **故障排除:** [troubleshooting.md](troubleshooting.md)

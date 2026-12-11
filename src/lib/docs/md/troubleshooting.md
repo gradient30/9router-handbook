@@ -85,6 +85,7 @@
    仪表盘 → 提供商 → [提供商名称] → 重新连接
    → 再次完成 OAuth 流程
    ```
+   v0.5.128 起，OAuth 连接提供 **Reconnect（重新连接）**：重新执行提供商登录，并把新令牌写回同一条连接，保留 id、名称、优先级与设置，同时清除过期错误与锁定。
 
 3. **检查提供商状态:**
    确认提供商服务在线(Claude Code、Codex 等)。
@@ -145,7 +146,7 @@
    ```bash
    9router
    ```
-   仪表盘应该在 http://localhost:3000 打开。
+   仪表盘应该在 http://localhost:20128 打开。
 
 2. **检查端口 20128:**
    ```bash
@@ -171,10 +172,10 @@
 
 ## 仪表盘无法打开
 
-**问题:** 仪表盘无法在 http://localhost:3000 加载。
+**问题:** 仪表盘无法在 http://localhost:20128 加载。
 
 **原因:**
-- 端口 3000 被占用
+- 端口 20128 被占用
 - 9Router 崩溃
 - 浏览器缓存问题
 
@@ -185,17 +186,17 @@
    # 检查进程
    ps aux | grep 9router
    
-   # 检查端口 3000
-   lsof -i :3000
+   # 检查端口 20128
+   lsof -i :20128
    ```
 
 2. **杀掉冲突进程:**
    ```bash
    # macOS/Linux
-   lsof -ti:3000 | xargs kill -9
+   lsof -ti:20128 | xargs kill -9
    
    # Windows
-   netstat -ano | findstr :3000
+   netstat -ano | findstr :20128
    taskkill /PID <PID> /F
    ```
 
@@ -213,7 +214,7 @@
    - 尝试无痕模式
 
 5. **检查防火墙设置:**
-   确认端口 3000 未被阻止。
+   确认端口 20128 未被阻止。
 
 ---
 
@@ -347,5 +348,5 @@
 ## 需要更多帮助?
 
 - **GitHub Issues:** [github.com/decolua/9router/issues](https://github.com/decolua/9router/issues)
-- **文档:** [9router.com/docs](https://9router.com/docs)
+- **文档:** [9router.com](https://9router.com)
 - **常见问题:** [faq.md](faq.md)

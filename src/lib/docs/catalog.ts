@@ -11,6 +11,7 @@ import tokenSaver from "./md/features/token-saver.md?raw";
 import subProviders from "./md/providers/subscription.md?raw";
 import cheapProviders from "./md/providers/cheap.md?raw";
 import freeProviders from "./md/providers/free.md?raw";
+import moreProviders from "./md/providers/more.md?raw";
 import claudeCode from "./md/integration/claude-code.md?raw";
 import cursor from "./md/integration/cursor.md?raw";
 import codex from "./md/integration/codex.md?raw";
@@ -53,8 +54,7 @@ export const PAGES: DocPage[] = [
     updatedSections: [
       "什么是 9Router?",
       "核心特性",
-      "免费回退（当前推荐）",
-      "快速开始",
+      "接下来做什么?",
     ],
     markdown: overview,
   },
@@ -66,10 +66,7 @@ export const PAGES: DocPage[] = [
     group: "开始",
     updated: true,
     updatedSections: [
-      "3. 连接提供商",
       "可用模型",
-      "免费模型(应急)",
-      "成本优化策略",
     ],
     markdown: quickStart,
   },
@@ -79,6 +76,13 @@ export const PAGES: DocPage[] = [
     title: "安装",
     description: "npm、npx、源码与系统要求。",
     group: "开始",
+    updated: true,
+    updatedSections: [
+      "要求",
+      "安装方式",
+      "首次运行",
+      "配置",
+    ],
     markdown: installation,
   },
   {
@@ -87,6 +91,13 @@ export const PAGES: DocPage[] = [
     title: "本地运行",
     description: "在本机启动仪表盘与 /v1 端点。",
     group: "部署",
+    updated: true,
+    updatedSections: [
+      "🚀 启动服务器",
+      "🔧 配置",
+      "🔍 故障排除",
+      "📁 数据目录结构",
+    ],
     markdown: localhost,
   },
   {
@@ -98,8 +109,9 @@ export const PAGES: DocPage[] = [
     updated: true,
     updatedSections: [
       "官方 docker-compose（含 Headroom）",
-      "快速启动（单容器）",
-      "可选 Headroom 边车",
+      "升级到最新版",
+      "开发者：本地构建镜像",
+      "发布流程",
     ],
     markdown: docker,
   },
@@ -109,6 +121,14 @@ export const PAGES: DocPage[] = [
     title: "云端 / VPS",
     description: "VPS、PM2 与远程访问。",
     group: "部署",
+    updated: true,
+    updatedSections: [
+      "🖥️ VPS 部署",
+      "🐳 Docker 部署",
+      "🌐 Nginx 反向代理",
+      "🔒 安全注意事项",
+      "🚨 故障排除",
+    ],
     markdown: cloud,
   },
   {
@@ -119,10 +139,7 @@ export const PAGES: DocPage[] = [
     group: "功能",
     updated: true,
     updatedSections: [
-      "工作原理",
-      "3 层回退系统",
-      "优先级示例",
-      "示例 1:基础自动回退",
+      "Smart Router（组合策略）",
     ],
     markdown: smartRouting,
   },
@@ -135,8 +152,6 @@ export const PAGES: DocPage[] = [
     updated: true,
     updatedSections: [
       "组合策略（Fallback / Round-robin / Fusion / Capacity）",
-      "示例 1:Premium Coding(订阅 → 低价 → 免费)",
-      "示例 3:Free Combo(零成本)",
     ],
     markdown: combos,
   },
@@ -148,9 +163,7 @@ export const PAGES: DocPage[] = [
     group: "功能",
     updated: true,
     updatedSections: [
-      "概览",
-      "免费提供商",
-      "成本估算",
+      "API 访问",
     ],
     markdown: quota,
   },
@@ -160,6 +173,14 @@ export const PAGES: DocPage[] = [
     title: "Token 节省",
     description: "RTK 压缩 tool_result，节省 20–40% 输入。",
     group: "功能",
+    updated: true,
+    updatedSections: [
+      "工作方式",
+      "按请求绕过",
+      "Ponytail（懒惰资深开发者）",
+      "Headroom",
+      "能省多少",
+    ],
     markdown: tokenSaver,
   },
   {
@@ -170,8 +191,13 @@ export const PAGES: DocPage[] = [
     group: "提供商",
     updated: true,
     updatedSections: [
-      "Gemini CLI（免费层状态请核对）",
       "概览",
+      "Claude Code(Pro/Max)",
+      "OpenAI Codex(Plus/Pro)",
+      "GitHub Copilot",
+      "Antigravity(Google 账户)",
+      "Google AI Ultra（google-ai-plan）",
+      "故障排除",
     ],
     markdown: subProviders,
   },
@@ -183,9 +209,7 @@ export const PAGES: DocPage[] = [
     group: "提供商",
     updated: true,
     updatedSections: [
-      "概览",
       "MiniMax M2.7(5 小时重置)",
-      "价格对比",
     ],
     markdown: cheapProviders,
   },
@@ -197,14 +221,27 @@ export const PAGES: DocPage[] = [
     group: "提供商",
     updated: true,
     updatedSections: [
-      "概览（2026 现状）",
       "Kiro AI（推荐首选）",
-      "OpenCode Free（无需鉴权）",
-      "Vertex AI（GCP 试用额度）",
-      "推荐 Combo",
-      "与 RTK 一起用",
+      "其他免费层提供商",
     ],
     markdown: freeProviders,
+  },
+  {
+    slug: "providers/more",
+    href: "/docs/providers/more",
+    title: "更多提供商",
+    description: "新增 OAuth / API Key / 网页版提供商、自托管语音与向量，以及 9 类服务。",
+    group: "提供商",
+    updated: true,
+    updatedSections: [
+      "新增 OAuth 提供商",
+      "OpenCode Go / Zen：新增 Console 登录",
+      "新增 API Key 提供商（节选）",
+      "网页版（浏览器 Cookie）提供商",
+      "自托管提供商（语音与向量）",
+      "服务类型一览",
+    ],
+    markdown: moreProviders,
   },
   {
     slug: "integration/claude-code",
@@ -212,6 +249,12 @@ export const PAGES: DocPage[] = [
     title: "Claude Code",
     description: "把 ANTHROPIC_BASE_URL 指到 9Router。",
     group: "工具接入",
+    updated: true,
+    updatedSections: [
+      "设置",
+      "模型别名",
+      "使用示例",
+    ],
     markdown: claudeCode,
   },
   {
@@ -228,6 +271,10 @@ export const PAGES: DocPage[] = [
     title: "Codex",
     description: "OpenAI Codex CLI 接入。",
     group: "工具接入",
+    updated: true,
+    updatedSections: [
+      "可用模型",
+    ],
     markdown: codex,
   },
   {
@@ -244,6 +291,10 @@ export const PAGES: DocPage[] = [
     title: "Continue",
     description: "Continue 扩展接入。",
     group: "工具接入",
+    updated: true,
+    updatedSections: [
+      "下一步",
+    ],
     markdown: continueTool,
   },
   {
@@ -252,6 +303,10 @@ export const PAGES: DocPage[] = [
     title: "Roo",
     description: "Roo Code 接入。",
     group: "工具接入",
+    updated: true,
+    updatedSections: [
+      "下一步",
+    ],
     markdown: roo,
   },
   {
@@ -262,10 +317,8 @@ export const PAGES: DocPage[] = [
     group: "工具接入",
     updated: true,
     updatedSections: [
-      "OpenClaw",
       "Grok Build（xAI）",
-      "MITM / IDE 拦截（进阶）",
-      "通用 OpenAI 兼容模式",
+      "仪表盘 CLI Tools 支持的更多工具",
     ],
     markdown: otherTools,
   },
@@ -275,6 +328,11 @@ export const PAGES: DocPage[] = [
     title: "API 参考",
     description: "OpenAI / Claude / Gemini 兼容端点。",
     group: "参考",
+    updated: true,
+    updatedSections: [
+      "兼容端点一览",
+      "API 密钥：限额、过期与访问范围",
+    ],
     markdown: api,
   },
   {
@@ -283,6 +341,11 @@ export const PAGES: DocPage[] = [
     title: "环境变量",
     description: "端口、存储、认证与云同步配置。",
     group: "参考",
+    updated: true,
+    updatedSections: [
+      "变量表",
+      "运行时文件",
+    ],
     markdown: env,
   },
   {
@@ -293,7 +356,7 @@ export const PAGES: DocPage[] = [
     group: "参考",
     updated: true,
     updatedSections: [
-      "核心能力",
+      "系统上下文",
       "核心组件",
     ],
     markdown: architecture,
@@ -306,9 +369,11 @@ export const PAGES: DocPage[] = [
     group: "参考",
     updated: true,
     updatedSections: [
-      "价格是如何计算的?",
       "支持哪些提供商?",
-      "9Router 是免费的吗?",
+      "可以自托管 9Router 吗?",
+      "如何更新 9Router?",
+      "如何贡献?",
+      "需要更多帮助?",
     ],
     markdown: faq,
   },
@@ -320,8 +385,10 @@ export const PAGES: DocPage[] = [
     group: "参考",
     updated: true,
     updatedSections: [
-      "成本过高",
-      "模型未找到",
+      "OAuth Token 过期",
+      "连接被拒绝",
+      "仪表盘无法打开",
+      "需要更多帮助?",
     ],
     markdown: troubleshooting,
   },
@@ -372,6 +439,13 @@ const FILE_TO_HREF: Record<string, string> = {
   "deployment/localhost.md": "/docs/deployment/localhost",
   "deployment/cloud.md": "/docs/deployment/cloud",
   "deployment/docker.md": "/docs/deployment/docker",
+  // Sibling links written as ./x.md inside a folder
+  "smart-routing.md": "/docs/features/smart-routing",
+  "combos.md": "/docs/features/combos",
+  "quota-tracking.md": "/docs/features/quota-tracking",
+  "cheap.md": "/docs/providers/cheap",
+  "free.md": "/docs/providers/free",
+  "subscription.md": "/docs/providers/subscription",
 };
 
 export function rewriteDocHref(raw: string): string {

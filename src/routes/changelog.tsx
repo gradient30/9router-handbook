@@ -4,15 +4,17 @@ import { zhCN } from "date-fns/locale";
 import { ExternalLink, RefreshCw } from "lucide-react";
 import { useEffect, useState } from "react";
 import { DocsShell } from "@/components/docs/shell";
+import { UpdateDot } from "@/components/docs/update-dot";
 import { Button } from "@/components/ui/button";
 import { fallbackPayload, loadReleases } from "@/lib/releases/fetch";
+import { CHANGELOG_UPDATED, LATEST_TAGS } from "@/lib/releases/changelog-latest";
 import type { ChangelogRelease } from "@/lib/releases/types";
 
 export const Route = createFileRoute("/changelog")({
   head: () => ({
     meta: [
       { title: "更新日志 · 9Router 中文手册" },
-      { name: "description", content: "9Router 最近 10 次 GitHub 发布记录，实时同步并全文中文。" },
+      { name: "description", content: "9Router 最新版本日志（取自上游 CHANGELOG.md 并汉化）与最近 10 次 GitHub 发布记录。" },
     ],
   }),
   component: ChangelogPage,
@@ -39,12 +41,20 @@ function ChangelogPage() {
   return (
     <DocsShell>
       <div className="max-w-3xl">
-        <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-faint">发布</p>
+        <p className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-faint">
+          <span>发布</span>
+          {CHANGELOG_UPDATED ? (
+            <span className="inline-flex items-center gap-1.5 normal-case tracking-normal text-rose-500">
+              <span className="docs-update-dot inline-block size-1.5 rounded-full" aria-hidden />
+              本次更新
+            </span>
+          ) : null}
+        </p>
         <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="text-3xl font-medium tracking-tight">更新日志</h1>
             <p className="mt-3 max-w-xl text-pretty text-sm leading-6 text-muted">
-              从 GitHub 仓库实时拉取最近 10 次正式发布，分类标题与说明已汉化。新版本出现后刷新即可看到。
+              最新 2 个版本（v0.6.1、v0.5.131）取自上游仓库 CHANGELOG.md 并已全文汉化；其余版本从 GitHub Releases 实时拉取最近 10 次正式发布，分类标题与说明已汉化。
             </p>
           </div>
           <Button variant="secondary" size="sm" onClick={() => void sync(true)} disabled={busy}>
@@ -66,7 +76,12 @@ function ChangelogPage() {
 
         <ol className="relative mt-10 space-y-10 border-l border-border pl-6">
           {data.releases.map((release, index) => (
-            <ReleaseCard key={release.tag} release={release} latest={index === 0} />
+            <ReleaseCard
+              key={release.tag}
+              release={release}
+              latest={index === 0}
+              updated={CHANGELOG_UPDATED && (LATEST_TAGS as readonly string[]).includes(release.tag)}
+            />
           ))}
         </ol>
       </div>
@@ -74,7 +89,15 @@ function ChangelogPage() {
   );
 }
 
-function ReleaseCard({ release, latest }: { release: ChangelogRelease; latest: boolean }) {
+function ReleaseCard({
+  release,
+  latest,
+  updated,
+}: {
+  release: ChangelogRelease;
+  latest: boolean;
+  updated: boolean;
+}) {
   const date = new Date(release.publishedAt);
   const dateLabel = new Intl.DateTimeFormat("zh-CN", {
     year: "numeric",
@@ -101,13 +124,22 @@ function ReleaseCard({ release, latest }: { release: ChangelogRelease; latest: b
           {release.prerelease ? (
             <span className="rounded-full bg-subtle px-2 py-0.5 text-[11px] text-muted">预发布</span>
           ) : null}
+          {updated ? (
+            <span className="inline-flex items-center gap-1.5 text-[11px] text-rose-500">
+              <UpdateDot />
+              本次更新
+            </span>
+          ) : null}
         </div>
         <h2 className="mt-2 text-lg font-medium leading-snug text-fg">{release.title}</h2>
         <p className="mt-1 text-xs text-faint">{dateLabel}</p>
         <div className="mt-5 space-y-5">
           {release.sections.map((section) => (
             <section key={section.heading}>
-              <h3 className="text-[11px] font-medium uppercase tracking-[0.14em] text-faint">{section.heading}</h3>
+              <h3 className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-faint">
+                {section.heading}
+                {updated ? <UpdateDot className="translate-y-px" /> : null}
+              </h3>
               <ul className="mt-2 space-y-1.5 text-sm leading-6 text-muted">
                 {section.items.map((item) => (
                   <li key={item} className="flex gap-2">
@@ -125,7 +157,7 @@ function ReleaseCard({ release, latest }: { release: ChangelogRelease; latest: b
           rel="noreferrer"
           className="mt-5 inline-flex items-center gap-1.5 text-xs text-faint hover:text-fg"
         >
-          在 GitHub 查看
+          {release.htmlUrl.includes("/blob/") ? "在 GitHub 查看 CHANGELOG" : "在 GitHub 查看"}
           <ExternalLink className="size-3" />
         </a>
       </article>

@@ -17,7 +17,7 @@
 
 ```bash
 git clone https://github.com/decolua/9router.git
-cd 9router/app
+cd 9router
 ```
 
 ### 步骤 2:安装依赖
@@ -52,6 +52,10 @@ export NODE_ENV="production"
 | `DATA_DIR` | `~/.9router` | 数据库与数据存储路径 |
 | `NODE_ENV` | `development` | 部署时设为 `production` |
 | `ENABLE_REQUEST_LOGS` | `false` | 启用 debug 请求/响应日志 |
+| `REQUIRE_API_KEY` | `false` | 对 `/v1/*` 强制 Bearer Key，**公网部署强烈建议设为 `true`** |
+| `AUTH_COOKIE_SECURE` | `false` | 在 HTTPS 反向代理后设为 `true` |
+
+完整变量见 [环境变量](/docs/reference/env)。
 
 ### 步骤 5:创建数据目录
 
@@ -110,7 +114,7 @@ pm2 monit
 
 ### 方式 1:使用 Dockerfile
 
-在 `app` 目录中创建 `Dockerfile`:
+上游仓库根目录已自带 `Dockerfile`。下面是便于理解的简化示例（实际 Dockerfile 以仓库为准）：
 
 ```dockerfile
 FROM node:20-alpine
@@ -152,27 +156,27 @@ docker build -t 9router .
 # 运行容器
 docker run -d \
   --name 9router \
-  -p 3000:3000 \
   -p 20128:20128 \
+  -e DATA_DIR=/app/data \
   -e JWT_SECRET="your-secure-secret-change-this" \
   -e INITIAL_PASSWORD="your-secure-password" \
   -v 9router-data:/app/data \
   9router
 ```
 
+也可以直接使用官方发布镜像 `decolua/9router:latest`（或 `ghcr.io/decolua/9router:latest`），见 [Docker 部署](/docs/deployment/docker)。
+
+
 ### 方式 2:Docker Compose
 
 创建 `docker-compose.yml`:
 
 ```yaml
-version: '3.8'
-
 services:
   9router:
     build: .
     container_name: 9router
     ports:
-      - "3000:3000"
       - "20128:20128"
     environment:
       - NODE_ENV=production
@@ -249,7 +253,7 @@ server {
 
     # Proxy to 9Router
     location / {
-        proxy_pass http://localhost:3000;
+        proxy_pass http://localhost:20128;
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection 'upgrade';
@@ -333,8 +337,7 @@ sudo ufw allow 22/tcp
 sudo ufw allow 80/tcp
 sudo ufw allow 443/tcp
 
-# 若不使用反向代理,放开 9Router 端口
-sudo ufw allow 3000/tcp
+# 若不使用反向代理,放开 9Router 端口（仪表盘与 API 共用 20128）
 sudo ufw allow 20128/tcp
 
 # 启用防火墙
@@ -343,18 +346,13 @@ sudo ufw enable
 
 ### 3. 限制仪表盘访问
 
-如果只需要 API 访问,可限制仪表盘端口:
-
-```bash
-# 仅允许 localhost 访问仪表盘
-sudo ufw deny 3000/tcp
-```
+仪表盘与 API 共用 `20128` 端口。公网部署时不要直接对外开放该端口，建议只经 Nginx / HTTPS 暴露，并对 `/v1/*` 开启 `REQUIRE_API_KEY=true`。
 
 通过 SSH 隧道访问仪表盘:
 
 ```bash
-ssh -L 3000:localhost:3000 user@your-server.com
-# 然后在浏览器打开 http://localhost:3000
+ssh -L 20128:localhost:20128 user@your-server.com
+# 然后在浏览器打开 http://localhost:20128
 ```
 
 ### 4. 定期更新
@@ -364,7 +362,7 @@ ssh -L 3000:localhost:3000 user@your-server.com
 sudo apt update && sudo apt upgrade -y
 
 # 更新 9Router
-cd /path/to/9router/app
+cd /path/to/9router
 git pull
 npm install
 npm run build
@@ -418,7 +416,7 @@ htop
 df -h
 
 # 网络连接
-netstat -tulpn | grep -E '3000|20128'
+netstat -tulpn | grep 20128
 ```
 
 ---
@@ -432,7 +430,6 @@ netstat -tulpn | grep -E '3000|20128'
 pm2 logs 9router
 
 # 检查端口是否被占用
-sudo lsof -i :3000
 sudo lsof -i :20128
 
 # 检查环境变量
@@ -468,6 +465,6 @@ chmod 755 /var/lib/9router
 
 ## 🔗 下一步
 
-- [连接提供商](/providers/subscription.md)
-- [配置组合](/features/combos.md)
-- [集成工具](/integration/cursor.md)
+- [连接提供商](/docs/providers/subscription)
+- [配置组合](/docs/features/combos)
+- [集成工具](/docs/integration/cursor)

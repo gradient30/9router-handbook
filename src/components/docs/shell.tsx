@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { UpdateDot } from "@/components/docs/update-dot";
 import { NAV_GROUPS } from "@/lib/docs/catalog";
 import { useSeenUpdates } from "@/lib/docs/use-seen-updates";
+import { CHANGELOG_UPDATED, CHANGELOG_UPDATED_SLUG } from "@/lib/releases/changelog-latest";
 import { cn } from "@/lib/cn";
 
 function isActive(pathname: string, href: string) {
@@ -17,7 +18,10 @@ function isActive(pathname: string, href: string) {
 
 function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const activeSlug = NAV_GROUPS.flatMap((g) => g.items).find((i) => isActive(pathname, i.href))?.slug;
+  const activeSlug =
+    pathname === "/changelog"
+      ? CHANGELOG_UPDATED_SLUG
+      : NAV_GROUPS.flatMap((g) => g.items).find((i) => isActive(pathname, i.href))?.slug;
   const seen = useSeenUpdates(activeSlug);
   return (
     <nav className="space-y-6" aria-label="文档导航">
@@ -55,11 +59,12 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
           to="/changelog"
           onClick={onNavigate}
           className={cn(
-            "flex min-h-9 items-center rounded-lg px-2.5 text-sm transition-colors",
+            "flex min-h-9 items-center gap-2 rounded-lg px-2.5 text-sm transition-colors",
             pathname === "/changelog" ? "bg-subtle text-fg" : "text-muted hover:bg-subtle/70 hover:text-fg",
           )}
         >
-          更新日志
+          <span className="min-w-0 flex-1 truncate">更新日志</span>
+          {CHANGELOG_UPDATED ? <UpdateDot seen={seen.has(CHANGELOG_UPDATED_SLUG)} /> : null}
         </Link>
       </div>
     </nav>
@@ -138,11 +143,12 @@ export function DocsShell({ children, toc }: { children: ReactNode; toc?: ReactN
             <Link
               to="/changelog"
               className={cn(
-                "hidden h-9 items-center rounded-lg px-3 text-sm md:inline-flex",
+                "hidden h-9 items-center gap-1.5 rounded-lg px-3 text-sm md:inline-flex",
                 pathname === "/changelog" ? "text-fg" : "text-muted hover:text-fg",
               )}
             >
               更新日志
+              {CHANGELOG_UPDATED ? <UpdateDot /> : null}
             </Link>
             <a
               href="https://9router.com"
@@ -189,7 +195,7 @@ export function DocsShell({ children, toc }: { children: ReactNode; toc?: ReactN
         <div className="mx-auto flex max-w-[88rem] flex-col gap-2 px-4 py-6 text-xs text-faint sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>内容整理自 9Router 官方 GitBook 与仓库文档，全文中文。</p>
           <p>
-            更新日志实时同步{" "}
+            更新日志同步{" "}
             <a
               className="text-muted hover:text-fg"
               href="https://github.com/decolua/9router/releases"
@@ -197,8 +203,16 @@ export function DocsShell({ children, toc }: { children: ReactNode; toc?: ReactN
               rel="noreferrer"
             >
               GitHub Releases
-            </a>{" "}
-            最近 10 次发布
+            </a>
+            ，最新版本取自上游{" "}
+            <a
+              className="text-muted hover:text-fg"
+              href="https://github.com/decolua/9router/blob/master/CHANGELOG.md"
+              target="_blank"
+              rel="noreferrer"
+            >
+              CHANGELOG.md
+            </a>
           </p>
         </div>
       </footer>

@@ -38,7 +38,7 @@ function Home() {
           把所有编码工具接到一个端点
         </h1>
         <p className="mt-4 max-w-2xl text-pretty text-[0.975rem] leading-7 text-muted">
-          9Router 将 Claude Code、Cursor、Codex、Cline 等工具连接到 60+ 提供商。订阅用尽时自动回退到低价与免费模型，并压缩 Token。本站是完整中文手册，更新日志同步 GitHub 最近 10 次发布。
+          9Router 将 Claude Code、Cursor、Codex、Cline 等工具连接到 60+ 提供商。订阅用尽时自动回退到低价与免费模型，并压缩 Token。本站是完整中文手册，更新日志收录上游最新版本（已汉化）并同步 GitHub 最近 10 次发布。
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
