@@ -50,7 +50,7 @@
 │  /v1/* 兼容 API                          │
 │  /api/* 仪表盘与管理 API                   │
 │  SSE + 翻译核心                           │
-│  db.json / usage.json                    │
+│  db/data.sqlite（SQLite）                 │
 └─────────────────────────────────────────┘
         │
         ├─ OAuth / 订阅：Claude / Codex / Copilot / Cursor / Antigravity / Kiro / …
@@ -73,28 +73,27 @@
 
 - 把客户端协议转换成目标提供商协议
 - 处理流式 SSE、工具调用、thinking / reasoning 字段
-- 在组合策略下按回退、轮询、Fusion、Capacity 选择上游
+- 在组合策略下按回退、轮询、Fusion、Capacity、Smart Router 选择上游
 - 规范化用量（input / output / cache tokens）后写入统计
 
 ### 3. 持久化
 
 主状态库：
 
-- 文件：`${DATA_DIR}/db.json`（未设置 `DATA_DIR` 时为 `~/.9router/db.json`）
-- 实体：`providerConnections`、`providerNodes`、`modelAliases`、`combos`、`apiKeys`、`settings`、`pricing`
+- 文件：`${DATA_DIR}/db/data.sqlite`（未设置 `DATA_DIR` 时为 `~/.9router/db/data.sqlite`），驱动为 better-sqlite3 / node:sqlite，失败时回退 sql.js
+- 实体：`providerConnections`、`providerNodes`、`modelAliases`、`combos`、`apiKeys`、`settings`、`pricing`、用量历史
+- 自动备份：`${DATA_DIR}/db/backups/`
+- 旧版 `db.json`、`usage.json` 等 JSON 文件会迁移进 SQLite
 
-用量与日志：
+日志：
 
-- `~/.9router/usage.json`
-- `~/.9router/log.txt`
 - `ENABLE_REQUEST_LOGS=true` 时写入仓库下的 `logs/`
-
-新版本 Docker 镜像也会使用 SQLite（`$DATA_DIR/db/data.sqlite`）并带自动备份。
 
 ### 4. 认证
 
 - 仪表盘：JWT Cookie，首次登录使用 `INITIAL_PASSWORD`（默认 `123456`）
 - API：`REQUIRE_API_KEY=true` 时，`/v1/*` 强制 Bearer Key
+- API 密钥：可设置周期用量限额、过期时间与模型白名单（见 [API 参考](/docs/reference/api)）
 - 提供商侧：OAuth PKCE 自动刷新，或静态 API Key
 
 ## 请求生命周期（简化）

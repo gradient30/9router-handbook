@@ -15,7 +15,7 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: APP_NAME },
-      { name: "description", content: "9Router 开源 AI 路由网关的中文使用手册与更新日志，发布记录实时同步 GitHub 最近 10 次版本。" },
+      { name: "description", content: "9Router 开源 AI 路由网关的中文使用手册与更新日志，发布记录包含上游最新版本（已汉化）与 GitHub 最近 10 次发布。" },
       { name: "theme-color", content: "#0c0e12" },
     ],
     links: [

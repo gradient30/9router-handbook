@@ -9,10 +9,15 @@
 订阅型提供商是你的 **首选** - 既然已经付费了,就要用足:
 
 - ✅ **Claude Code**(Pro/Max)- Claude 4.5 Opus/Sonnet/Haiku
-- ✅ **OpenAI Codex**(Plus/Pro)- GPT 5.2 Codex、GPT 5.1 Codex Max
+- ✅ **OpenAI Codex**(Plus/Pro)- GPT 5.5、GPT 5.4、GPT 5.3 Codex 等
 - ⚠️ **Gemini CLI** - 免费层已停用（2026）；若仍可连接请以实际配额为准
-- ✅ **GitHub Copilot** - GPT-5、Claude 4.5、Gemini 3
-- ✅ **Antigravity**(Google)- Gemini 3 Pro、Claude Sonnet 4.5
+- ✅ **GitHub Copilot** - GPT-5.4、Claude Opus 4.7、Claude Sonnet 4.6、Gemini 3.1 Pro
+- ✅ **Antigravity**(Google)- Gemini 4 / 3.x、Claude Sonnet 5.5 / Opus 5.5 等
+- ✅ **Google AI Ultra**（`google-ai-plan`，前缀 `gaip/`）- v0.6.1 新增，使用 Google AI Ultra 套餐额度调用 Gemini 4 与 Flash-Lite
+
+其他 OAuth 订阅提供商（Cursor、Kiro、Kimi、Qoder、CodeBuddy、MiniMax Code、Muse、Zed、Grok CLI 等）见 [更多提供商与服务类型](/docs/providers/more)。
+
+> **风险提示：** 上游对 Claude Code、Codex、GitHub Copilot、Antigravity、Kiro AI、Gemini CLI 等订阅 / OAuth 提供商标注了风险提示——这些会话并非官方授权用于代理 / 路由，账号可能被限制或封禁，请自行承担风险。
 
 **策略:** 优先使用这些,实时跟踪配额,耗尽时回退到低价/免费层。
 
@@ -58,9 +63,13 @@ Model: cc/claude-opus-4-5-20251101
 
 | 模型 ID | 描述 | 最佳场景 |
 |----------|-------------|----------|
-| `cc/claude-opus-4-5-20251101` | Claude 4.5 Opus | 复杂任务、架构 |
-| `cc/claude-sonnet-4-5-20250929` | Claude 4.5 Sonnet | 平衡速度/质量 |
+| `cc/claude-opus-4-7` | Claude Opus 4.7 | 复杂任务、架构 |
+| `cc/claude-opus-4-6` | Claude Opus 4.6 | 复杂任务 |
+| `cc/claude-sonnet-4-6` | Claude Sonnet 4.6 | 平衡速度/质量 |
+| `cc/claude-sonnet-4-5-20250929` | Claude 4.5 Sonnet | 稳定选择 |
 | `cc/claude-haiku-4-5-20251001` | Claude 4.5 Haiku | 快速响应 |
+
+上游仪表盘的 Claude Code 工具默认把别名映射到 `cc/claude-opus-5`、`cc/claude-sonnet-5`、`cc/claude-fable-5` 与 `cc/claude-haiku-4-5-20251001`；实际可用模型以 `GET /v1/models` 为准。
 
 ### 专业建议
 
@@ -109,10 +118,11 @@ Model: cx/gpt-5.2-codex
 
 | 模型 ID | 描述 | 最佳场景 |
 |----------|-------------|----------|
-| `cx/gpt-5.2-codex` | GPT 5.2 Codex | 最新编码模型 |
+| `cx/gpt-5.5` | GPT 5.5 | 最新通用模型 |
+| `cx/gpt-5.4` | GPT 5.4 | 通用任务 |
+| `cx/gpt-5.3-codex` | GPT 5.3 Codex | 编码任务 |
+| `cx/gpt-5.2-codex` | GPT 5.2 Codex | 稳定编码 |
 | `cx/gpt-5.1-codex-max` | GPT 5.1 Codex Max | 最大上下文 |
-| `cx/gpt-5.2` | GPT 5.2 | 通用任务 |
-| `cx/gpt-5.1-codex` | GPT 5.1 Codex | 稳定编码 |
 
 ### 专业建议
 
@@ -213,10 +223,11 @@ Model: gh/gpt-5
 
 | 模型 ID | 描述 | 最佳场景 |
 |----------|-------------|----------|
-| `gh/gpt-5` | GPT-5 | 最新 OpenAI 模型 |
-| `gh/gpt-5.1-codex-max` | GPT-5.1 Codex Max | 最大上下文 |
-| `gh/claude-4.5-sonnet` | Claude 4.5 Sonnet | Anthropic 质量 |
-| `gh/gemini-3-pro` | Gemini 3 Pro | Google 质量 |
+| `gh/gpt-5.4` | GPT-5.4 | 最新 OpenAI 模型 |
+| `gh/claude-opus-4.7` | Claude Opus 4.7 | 复杂任务 |
+| `gh/claude-sonnet-4.6` | Claude Sonnet 4.6 | Anthropic 质量 |
+| `gh/gemini-3.1-pro-preview` | Gemini 3.1 Pro Preview | Google 质量 |
+| `gh/grok-code-fast-1` | Grok Code Fast 1 | 快速编码 |
 
 ### 专业建议
 
@@ -266,11 +277,25 @@ Model: ag/gemini-3-pro-high
 | `ag/claude-sonnet-4-5` | Claude Sonnet 4.5 | Anthropic 质量 |
 | `ag/claude-opus-4-5-thinking` | Claude Opus 4.5 Thinking | 复杂推理 |
 
+上游 MITM 工具目录已加入 Gemini 4（Carbon / Argon / Neon / Hydrogen 各档）、Gemini 3.6–3.8 Flash，以及 Claude Sonnet 5.5 / Opus 5.5 各思考档位；以仪表盘为准。
+
 ### 专业建议
 
 - **免费层** - Google 账户零成本
 - **可访问 Claude** - 免费的 Claude Sonnet/Opus
 - **配额类似 Gemini CLI** - 每日/每月上限
+
+---
+
+## Google AI Ultra（google-ai-plan）
+
+v0.6.1 新增的 OAuth 提供商，通过 Gemini Interactions 使用 **Google AI Ultra** 套餐额度提供 Gemini 4 与 Flash-Lite。
+
+- 登录：PKCE + OIDC，每次登录生成与刷新令牌绑定的 DPoP 密钥
+- 路由：按 Gemini 格式路由，并在多轮对话中回放 thought signatures
+- 计费隔离：只发送套餐 bearer；按 Google 的 429 / 403 错误矩阵处理
+- 仪表盘「测试」可探测套餐配额
+- 模型示例：`gaip/gemini-4-hydrogen`、`gaip/gemini-4-neon`、`gaip/gemini-4-carbon`、`gaip/gemini-3.5-flash-lite`
 
 ---
 
@@ -390,6 +415,7 @@ Claude Code Pro
 **方案:**
 - 9Router 会自动刷新
 - 若仍有问题: 仪表盘 → 提供商 → 重新连接
+- v0.5.128 起 OAuth 连接支持 **Reconnect**：重新登录后把新令牌写回同一条连接，保留名称、优先级与设置，并清除过期错误与锁定
 
 ### "Rate limiting"
 

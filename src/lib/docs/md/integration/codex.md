@@ -43,8 +43,13 @@ echo $OPENAI_API_KEY
 
 | 模型 ID | 描述 |
 |----------|-------------|
-| `cx/gpt-5.2-codex` | GPT-5.2 Codex - 最新版本 |
+| `cx/gpt-5.5` | GPT-5.5 |
+| `cx/gpt-5.4` | GPT-5.4 |
+| `cx/gpt-5.3-codex` | GPT-5.3 Codex |
+| `cx/gpt-5.2-codex` | GPT-5.2 Codex |
 | `cx/gpt-5.1-codex-max` | GPT-5.1 Codex Max - 扩展上下文 |
+
+Codex 订阅还可用于语音转写：`cx/transcribe` 复用已有的 Codex OAuth 连接（v0.5.109）。实际可用模型以 `GET /v1/models` 为准。
 
 ## 使用示例
 

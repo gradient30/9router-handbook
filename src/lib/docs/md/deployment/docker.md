@@ -1,6 +1,6 @@
 # Docker 部署
 
-在容器中运行 9Router。官方镜像 [`decolua/9router`](https://hub.docker.com/r/decolua/9router) 同时提供 `linux/amd64` 与 `linux/arm64`。
+在容器中运行 9Router。官方镜像同时发布在 Docker Hub [`decolua/9router`](https://hub.docker.com/r/decolua/9router) 与 GHCR [`ghcr.io/decolua/9router`](https://github.com/decolua/9router/pkgs/container/9router)，均提供 `linux/amd64` 与 `linux/arm64`。
 
 ---
 
@@ -35,7 +35,7 @@ services:
     container_name: headroom
     restart: always
     ports:
-      - "8787:8787"
+      - "127.0.0.1:8787:8787"
 
 volumes:
   9router-data:
@@ -148,12 +148,20 @@ docker rm -f 9router
 # 再执行上面的快速启动命令
 ```
 
+若不想跟随 `latest`，可固定到具体版本号（镜像标签不带 `v` 前缀）：
+
+```bash
+docker pull decolua/9router:0.6.1
+```
+
+需要完全不可变的部署时，请固定镜像 digest：`docker pull decolua/9router@sha256:<已核对的 digest>`。
+
 ---
 
 ## 开发者：本地构建镜像
 
 ```bash
-cd app && docker build -t 9router .
+docker build -t 9router .
 
 docker run --rm -p 20128:20128 \
   -v "$HOME/.9router:/app/data" \
@@ -161,19 +169,32 @@ docker run --rm -p 20128:20128 \
   9router
 ```
 
+Dockerfile 默认使用官方 Alpine 与 npm 源，需要时可指定区域镜像：
+
+```bash
+docker build \
+  --build-arg ALPINE_MIRROR=mirrors.aliyun.com \
+  --build-arg NPM_REGISTRY=https://registry.npmmirror.com/ \
+  -t 9router .
+```
+
 ## 发布流程
 
-推送 `v*` git tag 后，GitHub Actions 会构建多架构镜像并推送到：
+推送符合 Docker 标签规则的 semver git tag `vX.Y.Z`（或预发布如 `vX.Y.Z-rc.1`）后，GitHub Actions 会在原生 runner 上构建 `linux/amd64` 与 `linux/arm64`，对各平台镜像做健康检查，校验 manifest 与 `/api/health`，然后发布：
 
-- `ghcr.io/decolua/9router:v{version}` 与 `:latest`
-- `decolua/9router:v{version}` 与 `:latest`
+- `ghcr.io/decolua/9router:X.Y.Z` 与 `:latest`
+- `decolua/9router:X.Y.Z` 与 `:latest`
+
+`v` 前缀只用于 git tag，镜像标签不带 `v`。稳定版 tag 会推进 `latest`；预发布 tag 默认只发布带版本号的镜像，需手动勾选 `promote_latest` 才会更新 `latest`。只有两个平台构建、健康检查、manifest 检查全部通过后才会推进 `latest`。
 
 ```bash
 # 推荐使用 scripts/release.js
 node scripts/release.js "Release title" "Notes"
 
 # 或手动打标签
-git tag v0.4.x && git push origin v0.4.x
+git tag v0.6.1 && git push origin v0.6.1
 ```
 
-工作流文件：`app/.github/workflows/docker-publish.yml`
+工作流由 tag 触发。创建 git tag **不会**自动创建 GitHub Release，因此 Releases 页面与已发布的包 / 镜像版本可能不一致——上游自 v0.5.35 之后就没有再发布 GitHub Releases，新版本说明见仓库 `CHANGELOG.md`。
+
+工作流文件：`.github/workflows/docker-publish.yml`

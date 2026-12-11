@@ -24,7 +24,33 @@ Model:    openclaw-free   # 或直接 kr/claude-sonnet-4.5
 
 ## Grok Build（xAI）
 
-上游支持把 `[model.9router]` 写入 `~/.grok/config.toml`，将 Grok Build 指到本地网关。亦可在仪表盘 **CLI Tools → Grok Build** 一键写入。视频生成走 `/v1/videos`（需连接 xAI / Grok Imagine 提供商），见 [API 参考](/docs/reference/api)。
+上游支持把 `[model.9router]` 写入 `~/.grok/config.toml`，将 Grok Build 指到本地网关。亦可在仪表盘 **CLI Tools → Grok Build** 一键写入。视频生成走 `/v1/videos/generations`（需连接 xAI / Grok Imagine 提供商），见 [API 参考](/docs/reference/api)。
+
+## 仪表盘 CLI Tools 支持的更多工具
+
+上游仪表盘 **CLI Tools** 页面可以为下列工具一键写入配置（或给出配置指引）。除特别说明外，都是把工具指向 `http://localhost:20128/v1`：
+
+| 工具 | 配置位置 / 方式 | 说明 |
+|------|------|------|
+| **OpenCode** | 一键配置 | OpenCode 终端助手 |
+| **Claude Cowork** | 一键配置 | Claude Desktop Cowork（第三方推理） |
+| **Hermes Agent** | 一键配置 | Nous Research 的自我改进型 Agent |
+| **Factory Droid** | 一键配置 | Factory 的 Droid 助手 |
+| **GitHub Copilot** | VS Code 扩展指引 | 通过 9Router for GitHub Copilot 扩展接入 |
+| **Amp CLI** | 指引 | 建议用 9Router 模型别名保持简写映射稳定 |
+| **Qwen Code** | `~/.qwen/settings.json` 的 `modelProviders` | 作为 OpenAI 兼容端点；Qwen OAuth 免费层已于 2026-04-15 停用 |
+| **DeepSeek TUI** | `~/.deepseek/config.toml` | 切换为 `openai` 模式并写入 base_url、api_key、model |
+| **CodeWhale** | `~/.codewhale/config.toml` | DeepSeek TUI 的后续项目，配置 `[openai]` 提供商 |
+| **jcode** | OpenAI 兼容提供商 | Rust 编写的编码 Agent |
+| **Pi（pi-coding-agent）** | `~/.pi/agent/models.json` | 在 `providers.9router` 下配置为 OpenAI 兼容端点 |
+| **Oh My Pi** | `~/.omp/agent/models.yml` | 通过代理自动发现，所有模型会出现在 `/model` 中 |
+| **Crush** | `~/.config/crush/crush.json` | 注册为 `openai-compat` 提供商 |
+| **ForgeCode** | `~/.forge/config.toml` | 更新 `[openai]` 段 |
+| **Smelt** | `~/.smelt/config.json` | OpenAI 兼容端点配置 |
+| **Devin CLI** | 本地依赖 | 不是被路由的 CLI：Devin CLI 提供商会启动 `devin acp` 并转发输出；需先安装并执行 `devin auth login` |
+| **OpenDesign** | 宿主 Agent 插件 | 安装到 Claude Code、Cursor、Codex、Gemini CLI 或 OpenCode 后继承宿主配置，宿主指向 9Router 即自动经 9Router 路由 |
+
+Windows 下 `~/` 对应 `%USERPROFILE%\`。
 
 ## MITM / IDE 拦截（进阶）
 

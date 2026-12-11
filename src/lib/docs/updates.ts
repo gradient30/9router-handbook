@@ -1,6 +1,6 @@
 /** Current docs sync release — bump `id` when shipping the next sync so badges reset. */
 export const DOCS_UPDATE = {
-  id: "2026-10-sync",
+  id: "2026-12-full-sync",
   label: "本次更新",
 } as const;
 

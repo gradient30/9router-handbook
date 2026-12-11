@@ -26,10 +26,10 @@ npm install -g 9router
 9router
 ```
 
-仪表盘会自动在浏览器中打开,地址为 `http://localhost:3000`
+仪表盘会自动在浏览器中打开,地址为 `http://localhost:20128/dashboard`
 
 **默认配置:**
-- **仪表盘**: `http://localhost:3000`
+- **仪表盘**: `http://localhost:20128/dashboard`
 - **API Endpoint**: `http://localhost:20128/v1`
 - **数据目录**: `~/.9router`
 
@@ -47,7 +47,7 @@ DATA_DIR=/path/to/data 9router
 
 ### 自定义端口
 
-API 端口(20128)和仪表盘端口(3000)在应用中配置。如需修改,你需要改源码或使用支持的环境变量(如果有)。
+仪表盘与 API 共用同一端口（默认 `20128`）。如需修改，设置环境变量 `PORT`，例如 `PORT=20129 9router`。
 
 ---
 
@@ -96,12 +96,11 @@ npm list -g 9router
 
 ### 端口已被占用
 
-如果端口 20128 或 3000 已被占用:
+如果端口 20128 已被占用:
 
 ```bash
 # 找到使用该端口的进程(macOS/Linux)
 lsof -i :20128
-lsof -i :3000
 
 # 杀掉进程
 kill -9 <PID>
@@ -140,9 +139,10 @@ chmod 755 ~/.9router
 
 ```
 ~/.9router/
-├── db.json           # 主数据库(提供商、组合、设置)
-├── logs/             # 应用日志
-└── cache/            # 临时缓存文件
+├── db/
+│   ├── data.sqlite   # SQLite 主数据库(提供商、组合、别名、密钥、设置、用量历史)
+│   └── backups/      # 自动备份
+└── ...               # 证书、日志、运行时配置
 ```
 
 **备份数据:**
@@ -159,6 +159,6 @@ cp -r ~/.9router.backup ~/.9router
 
 ## 🔗 下一步
 
-- [连接提供商](/providers/subscription.md)
-- [创建组合](/features/combos.md)
-- [集成 CLI 工具](/integration/cursor.md)
+- [连接提供商](/docs/providers/subscription)
+- [创建组合](/docs/features/combos)
+- [集成 CLI 工具](/docs/integration/cursor)

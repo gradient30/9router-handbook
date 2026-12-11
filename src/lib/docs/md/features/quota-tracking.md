@@ -558,6 +558,8 @@ budget-combo:
 
 ## API 访问
 
+> **注意：** 以下接口属于仪表盘内部管理 API，并非稳定的公开 API，路径与返回结构可能随版本变化。当前上游提供的用量接口包括 `/api/usage/stats`、`/api/usage/history`、`/api/usage/providers`、`/api/usage/[connectionId]` 等；`/api/quota` 在当前上游中不存在。日常查看配额建议直接使用仪表盘的「配额」与「用量」页面。
+
 ### 获取配额状态
 
 ```bash

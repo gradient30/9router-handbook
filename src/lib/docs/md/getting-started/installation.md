@@ -8,7 +8,7 @@
 
 ### 系统要求
 
-- **Node.js**:版本 20.0.0 或更高
+- **Node.js**:版本 20.18.1 或更高（上游推荐 22 LTS）
 - **npm**:版本 10.0.0 或更高(随 Node.js 安装)
 - **OS**:macOS、Linux、Windows(推荐 WSL)
 - **磁盘空间**:安装约需 200MB
@@ -75,11 +75,20 @@ npx 9router
 
 ```bash
 git clone https://github.com/decolua/9router.git
-cd 9router/app
+cd 9router
+cp .env.example .env
 npm install
+
+# 开发模式
+PORT=20128 NEXT_PUBLIC_BASE_URL=http://localhost:20128 npm run dev
+
+# 或生产模式
 npm run build
-npm start
+PORT=20128 HOSTNAME=0.0.0.0 NEXT_PUBLIC_BASE_URL=http://localhost:20128 npm run start
 ```
+
+上游仓库包为私有包（`9router-app`），源码运行是本地开发的推荐方式。内存较小的机器构建时，可参考上游 README 的临时 swap 步骤。
+
 
 **优势:**
 - ✅ 最新开发特性
@@ -210,9 +219,10 @@ export ENABLE_REQUEST_LOGS="false"
 **内容:**
 ```
 ~/.9router/
-  ├── db.json           # 数据库(提供商、组合、使用)
-  ├── api-keys.json     # API keys
-  └── logs/             # 请求日志(若启用)
+  ├── db/
+  │   ├── data.sqlite   # SQLite 主数据库(提供商、组合、别名、密钥、设置、用量历史)
+  │   └── backups/      # 自动备份
+  └── ...               # 证书、日志、运行时配置
 ```
 
 **修改位置:**
@@ -229,14 +239,14 @@ export DATA_DIR="/custom/path"
 **修改端口:**
 
 ```bash
-export PORT="3000"
+export PORT="20129"
 9router
 ```
 
 **或用命令行:**
 
 ```bash
-9router --port 3000
+9router --port 20129
 ```
 
 ---
@@ -263,7 +273,7 @@ kill -9 <PID>
 **方案 2:使用其他端口**
 
 ```bash
-9router --port 3000
+9router --port 20129
 ```
 
 ### 权限被拒绝

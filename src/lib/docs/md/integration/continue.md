@@ -243,7 +243,7 @@
 
 ## 下一步
 
-- [配置 Cursor](cursor.md) 以增强 IDE 集成
-- [设置 Roo](roo.md) AI 助手
-- [探索 CLI 用法](../cli/basic-usage.md)
-- [了解模型选择](../models/overview.md)
+- [配置 Cursor](/docs/integration/cursor) 以增强 IDE 集成
+- [设置 Roo](/docs/integration/roo) AI 助手
+- [探索 CLI 用法](/docs/getting-started/quick-start)
+- [了解模型选择](/docs/getting-started/quick-start)

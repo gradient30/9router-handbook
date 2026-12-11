@@ -403,6 +403,12 @@ cc/claude-opus-4-5 → glm/glm-4.7 → minimax/MiniMax-M2.7 → kr/claude-sonnet
 
 ---
 
+## Smart Router（组合策略）
+
+v0.5.109 起，组合新增 **smart** 策略：由 System One 评估当前请求适合交给哪个成员，并通过会话粘性保留提示缓存。可选 Smart Switch（自适应，默认）、Strict Lock（首轮后锁定）与 Per-Turn（每轮独立评估）。详见 [模型组合](/docs/features/combos)。
+
+---
+
 ## 相关
 
 - [组合](./combos.md) - 创建自定义回退链

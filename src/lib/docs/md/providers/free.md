@@ -25,7 +25,13 @@
 | 档位 | 费用 | 说明 |
 |------|------|------|
 | 免费 | $0 | 约 50 credits/月（含 Claude 4.5、GLM-5、MiniMax 等） |
-| 付费 | 按官方 | 额度用尽后可升级，仍可通过 9Router 连接 |
+| 新账号试用 | $0 | 前 30 天额外 500 试用 credits |
+| Pro | $20/月 | 1,000 credits |
+| Pro+ | $40/月 | 2,000 credits |
+| Pro Max | $100/月 | 5,000 credits |
+| Power | $200/月 | 10,000 credits |
+
+Kiro AI 自 2025 年 9 月起转为付费模式，免费层上限为每月 50 credits。
 
 ### 设置
 
@@ -158,6 +164,12 @@ CLI 中使用: free-forever
 - 打开 [Token 节省](/docs/features/token-saver)
 - 仪表盘 → Endpoint → Token Saver，确认 RTK 开启
 - 个别请求可加请求头 `X-9Router-Token-Saver: off` 绕过
+
+---
+
+## 其他免费层提供商
+
+上游提供商注册表中还有一批标记为「免费层」（freeTier）的提供商，例如 Agnes AI、Nous Research、API.airforce、Bazaarlink、BytePlus ModelArk、Cloudflare AI、Gemini（API Key）、Kilo Gateway、Kimchi、NVIDIA NIM、Ollama Cloud、OpenRouter、Poolside 等。它们的免费额度与限制各不相同，请以各家官方说明与仪表盘为准。详见 [更多提供商与服务类型](/docs/providers/more)。
 
 ---
 

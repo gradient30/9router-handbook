@@ -139,6 +139,10 @@ Model: minimax/MiniMax-M2.7
 |----------|-------------|---------|----------|
 | `minimax/MiniMax-M2.7` | MiniMax M2.7 | 以官方为准 | 当前最便宜常用档 |
 | `minimax/MiniMax-M2.5` | MiniMax M2.5 | 以官方为准 | 备用型号 |
+| MiniMax-M4 | MiniMax M4 | 1M 上下文，262144 输出 | v0.6.1 加入 API Key 目录 |
+| M3.1 Flash | MiniMax M3.1 Flash | 以官方为准 | v0.6.1 加入 API Key 目录 |
+
+v0.6.1 起，MiniMax 会从 OpenAI 与 Anthropic 模型端点实时发现模型（按连接缓存 10 分钟，失败时回退静态列表），并在 `/v1/models` 中按 MiniMax 自身的输出上限发布。
 
 ### 专业建议
 

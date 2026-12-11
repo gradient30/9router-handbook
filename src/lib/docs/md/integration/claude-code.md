@@ -19,8 +19,9 @@
 export ANTHROPIC_BASE_URL="http://localhost:20128/v1"
 
 # 可选: 为别名设置默认模型
-export ANTHROPIC_DEFAULT_OPUS_MODEL="cc/claude-opus-4-5-20251101"
-export ANTHROPIC_DEFAULT_SONNET_MODEL="cc/claude-sonnet-4-5-20250929"
+export ANTHROPIC_DEFAULT_OPUS_MODEL="cc/claude-opus-5"
+export ANTHROPIC_DEFAULT_SONNET_MODEL="cc/claude-sonnet-5"
+export ANTHROPIC_DEFAULT_FABLE_MODEL="cc/claude-fable-5"
 export ANTHROPIC_DEFAULT_HAIKU_MODEL="cc/claude-haiku-4-5-20251001"
 ```
 
@@ -44,9 +45,12 @@ Claude Code 支持以下模型别名,映射到 9Router 模型:
 
 | 别名 | 模型 | 环境变量 |
 |-------|-------|---------------------|
-| `opus` | Claude Opus 4.5 | `ANTHROPIC_DEFAULT_OPUS_MODEL` |
-| `sonnet` | Claude Sonnet 4.5 | `ANTHROPIC_DEFAULT_SONNET_MODEL` |
+| `opus` | Claude Opus 5 | `ANTHROPIC_DEFAULT_OPUS_MODEL` |
+| `sonnet` | Claude Sonnet 5 | `ANTHROPIC_DEFAULT_SONNET_MODEL` |
+| `fable` | Claude Fable 5 | `ANTHROPIC_DEFAULT_FABLE_MODEL` |
 | `haiku` | Claude Haiku 4.5 | `ANTHROPIC_DEFAULT_HAIKU_MODEL` |
+
+上表为上游仪表盘 CLI Tools 中 Claude Code 的默认映射；也可以改成其他提供商的模型或 Combo 名称。
 
 ## 使用示例
 
@@ -66,7 +70,7 @@ claude --model haiku "Quick code review"
 ### 使用完整模型名
 
 ```bash
-claude --model cc/claude-opus-4-5-20251101 "Your prompt here"
+claude --model cc/claude-opus-5 "Your prompt here"
 ```
 
 ## 配置文件

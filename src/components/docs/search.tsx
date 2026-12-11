@@ -20,7 +20,7 @@ export function SearchDialog({
       query.toLowerCase().includes("log") ||
       query.toLowerCase().includes("release") ||
       "更新日志".includes(query))
-      ? [{ href: "/changelog", title: "更新日志", group: "发布", snippet: "从 GitHub 同步最近 10 次发布" }]
+      ? [{ href: "/changelog", title: "更新日志", group: "发布", snippet: "上游最新版本（已汉化）与 GitHub 最近 10 次发布" }]
       : [];
 
   useEffect(() => {
