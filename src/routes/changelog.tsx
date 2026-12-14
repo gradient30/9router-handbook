@@ -54,7 +54,7 @@ function ChangelogPage() {
           <div>
             <h1 className="text-3xl font-medium tracking-tight">更新日志</h1>
             <p className="mt-3 max-w-xl text-pretty text-sm leading-6 text-muted">
-              最新 2 个版本（v0.6.1、v0.5.131）取自上游仓库 CHANGELOG.md 并已全文汉化；其余版本从 GitHub Releases 实时拉取最近 10 次正式发布，分类标题与说明已汉化。
+              最新 3 个版本（v0.6.2、v0.6.1、v0.5.131）取自上游仓库 CHANGELOG.md 并已全文汉化；其余版本从 GitHub Releases 实时拉取最近 10 次正式发布，分类标题与说明已汉化。
             </p>
           </div>
           <Button variant="secondary" size="sm" onClick={() => void sync(true)} disabled={busy}>
