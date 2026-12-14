@@ -5,7 +5,7 @@ import type { GithubRelease } from "./types";
  * Newer versions are documented only in the upstream CHANGELOG.md
  * (https://github.com/decolua/9router/blob/master/CHANGELOG.md) and as git tags.
  *
- * The latest two versions are translated here in full (汉化) and prepended to the
+ * The latest versions are translated here in full (汉化) and prepended to the
  * changelog list. `LATEST_TAGS` drives the 「本次更新」 red dots on the changelog page.
  */
 export const CHANGELOG_MD_URL =
@@ -15,14 +15,41 @@ export const CHANGELOG_MD_URL =
 export const CHANGELOG_UPDATED = true;
 export const CHANGELOG_UPDATED_SLUG = "changelog";
 
-export const LATEST_TAGS = ["v0.6.1", "v0.5.131"] as const;
+export const LATEST_TAGS = ["v0.6.2"] as const;
 
 export const LATEST_TITLES: Record<string, string> = {
+  "v0.6.2": "新功能：Cursor AgentService 代理与 Grok 模型、GPT 6.3 Astra、ChatGPT 预览提供商",
   "v0.6.1": "新功能：Google AI Plan、OpenCode Console 登录、API 密钥用量限额，仪表盘液态玻璃改版",
   "v0.5.131": "新功能：Claude Code TLS 指纹直连、Grok 语音与转写、Desearch 搜索",
 };
 
 export const LATEST_CHANGELOG_RELEASES: GithubRelease[] = [
+  {
+    tag_name: "v0.6.2",
+    name: LATEST_TITLES["v0.6.2"],
+    published_at: "2026-12-13T10:44:33Z",
+    html_url: CHANGELOG_MD_URL,
+    prerelease: false,
+    draft: false,
+    body: `Features:
+- Cursor：AgentService 流经已配置的 HTTP 代理转发，支持在 macOS 上导入 IDE 会话，并自动刷新符合条件的会话。新增 Grok 4.7、4.6、4.5、4 和 3，以及 Grok Composer 2.5 和 2
+- Codex：新增 GPT 6.3 Astra（gpt-6.3-astra）及其扩展上下文变体（gpt-6.3-astra[1m]），并将 Codex 客户端版本更新到 0.177.1 以便访问模型
+- ChatGPT：新增面向 ChatGPT 套餐的预览提供商（cgt），与 Codex 和 ChatGPT Web 相互独立；支持浏览器登录，若授权以 invalid_grant 失败则自动重试一次
+- Google AI Plan：在用量（Usage）中显示共享的每月额度，包括支持模型的剩余配额与重置时间
+- OpenDesign Go：在 API 密钥之外新增设备码登录，并允许用户直接在配额卡片上填写 Control Key 与 Workspace ID
+- MiniMax (China)：新增 MiniMax-M3.1-Flash
+
+Fixes:
+- Codex：排队中的请求最多保持四分钟仍可故障转移，使长时间等待后遇到过载时不再返回空的 HTTP 200 响应
+- 定价：新增 GPT 6.3 Astra 的费率，并修正 GPT 6.2 Astra 与 Sol 被估算为零成本的问题，包括超过 272K 输入 Token 的定价档
+- Google AI Plan：在服务端处理登录回调，避免重复弹出授权同意，并在授权出错时显示错误而不是成功页。不受支持的按用户配额检查不再把有效连接标记为失败
+- Antigravity：账号没有 Cloud Code 项目时主动申请，并使用返回的项目 ID，避免首次使用时出现 403 错误
+- Kimi：Moonshot Platform API 密钥改经 api.moonshot.ai 校验与路由，而不是 Kimi Code 端点（后者会以 401 拒绝这些密钥）
+- Kiro：将 OpenAI 的推理强度（reasoning effort）转换为 Claude 模型的思考预算，同时保留显式的 Kiro 设置与原生 GPT 推理选项
+- Ollama：当一个 UTF-8 字符跨越两个流式分块时，保留带重音的文本、CJK 字符和 emoji
+- Cursor：报告 AgentService 认证错误，而不是返回空回复
+- 仪表盘：移除 CLI 工具卡片中的空列，对齐侧边栏间距，简化总成本显示，并在只有一页的配额列表上隐藏分页`,
+  },
   {
     tag_name: "v0.6.1",
     name: LATEST_TITLES["v0.6.1"],
